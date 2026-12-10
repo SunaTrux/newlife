@@ -291,7 +291,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
 
 <!-- おすすめ -->
 <section id="find" class="on">
-  <p class="tab-hint">時々、自動更新されるおすすめ。気になるものを見つけたらマイリストに追加できるよ。</p>
+  <p class="tab-hint" id="findHint">新生活におすすめのグッズリスト。属性を選べば最適なおすすめを出力するよ。</p>
   <div class="card">
     <div class="lbl">人数</div>
     <div class="chips seg" id="peopleChips">
@@ -473,11 +473,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.38.0';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.38.1';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-10';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.38.1",d:"2026-12-10",c:["おすすめタブの説明文を変更（おすすめのアイテムが入れ替わったときは、そのことをお知らせ）"]},
  {v:"1.38.0",d:"2026-12-10",c:["「このアプリを友達に勧める」を、設定から共有タブ（一番下）に移動"]},
  {v:"1.37.0",d:"2026-11-09",c:["おすすめに「コードレススティック掃除機」を追加"]},
  {v:"1.36.4",d:"2026-11-08",c:["パソコンで開いたときは「ホーム画面に追加」の案内を出さないように（スマホ向けのアプリのため。パソコンでは「スマホで開く」を案内）"]},
@@ -637,6 +638,16 @@ const store={
 };
 let hadSavedData=false;try{hadSavedData=!!(localStorage.getItem("ssg_list")||localStorage.getItem("ssg_q2"))}catch(e){}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+// ===== おすすめの説明文：アイテムが入れ替わった版だけ、文を変える =====
+// アイテム（名前と引退）の並びを覚えておき、前に開いたときと変わっていたら、その版のあいだは「自動更新」の文を出す
+(function(){
+  const sig=ITEMS.map(i=>i.n+(i.ret?"~"+i.ret:"")).join("|");
+  let h=0;for(let i=0;i<sig.length;i++)h=(h*31+sig.charCodeAt(i))|0;
+  const cur=String(h),prev=store.get("ssg_items_sig",null);
+  if(prev!==null&&prev!==cur)store.set("ssg_items_changed_ver",APP_VERSION);
+  store.set("ssg_items_sig",cur);
+  if(store.get("ssg_items_changed_ver",null)===APP_VERSION)document.getElementById("findHint").textContent="おすすめは、時々、自動更新されるかも。気になるものを見つけたらマイリストに追加しよう。";
+})();
 // ===== 取り込み・保存データの安全対策（アプリ定型10） =====
 const LIM={text:100000,items:500,name:100,memo:2000,from:40};
 const str=(v,max)=>typeof v==="string"?v.slice(0,max):"";
