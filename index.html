@@ -396,7 +396,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <h2>💌 このアプリを友達に勧める</h2>
     <p class="hint" style="margin-top:0">友達に、このアプリのURLと簡単な説明を送れます。送る前に、文章を確認・書きかえできます。</p>
     <textarea id="recText" rows="8" aria-label="送る文章" style="font-family:inherit;margin-top:8px"></textarea>
-    <div class="row"><button class="btn" id="recSend">友達に送る</button><button class="btn sub" id="recCopy">文章をコピー</button></div>
+    <button class="btn" id="recSend">送る</button>
     <button class="btn sub sm" id="recReset" style="display:none">最初の文章に戻す</button>
     <div class="pc-only" style="margin-top:10px"><div style="display:flex;gap:12px;align-items:center"><div class="po-code" id="recCode" style="flex:none;width:96px"></div><p class="hint" style="margin:0">そばにいる友達には、これをスマホのカメラで読み取ってもらうと、すぐに開けます。</p></div></div>
   </div>
@@ -488,11 +488,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.9';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.40.10';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.40.10",d:"2026-12-14",c:["「このアプリを友達に勧める」のボタンを「送る」1つに（押すと文章をコピーして、共有画面も開きます）"]},
  {v:"1.40.9",d:"2026-12-14",c:["共有タブの説明文を変更"]},
  {v:"1.40.8",d:"2026-12-14",c:["マイリストの一番下のボタンを「マイリストを友だちに送る ›」に"]},
  {v:"1.40.7",d:"2026-12-14",c:["マイリストタブの説明文を変更"]},
@@ -1156,13 +1157,13 @@ async function sendText(text,title,ta){
   }else copyText(text,"この端末では直接送れないので、文章をコピーしました。LINEやメールに貼り付けて送ってください。",ta);
 }
 // コピーして送る：まずコピーしておき、送れる端末ではそのまま共有画面も開く（共有画面で送らなくても、貼り付けて送れる）
-document.getElementById("sendBtn").onclick=()=>{
-  const t=document.getElementById("exp"),text=t.value;
+function copyAndShare(text,title,t){
   const copied=navigator.clipboard?navigator.clipboard.writeText(text).then(()=>true,()=>false):Promise.resolve(false);
   const fallback=()=>copied.then(ok=>{if(ok)toast("コピーしました。LINEやメールに貼り付けて送ってね");else{t.focus();t.select();toast("選択しました。長押しでコピーしてね")}});
-  if(navigator.share)navigator.share({title:"新生活グッズのリスト",text}).catch(err=>{if(err&&err.name==="AbortError")copied.then(ok=>ok&&toast("コピーしました"));else fallback()});
+  if(navigator.share)navigator.share({title,text}).catch(err=>{if(err&&err.name==="AbortError")copied.then(ok=>ok&&toast("コピーしました"));else fallback()});
   else fallback();
-};
+}
+document.getElementById("sendBtn").onclick=()=>{const t=document.getElementById("exp");copyAndShare(t.value,"新生活グッズのリスト",t)};
 function parseMd(text){
   let from="",curW="";const items=[];
   text.split(/\r?\n/).forEach(line=>{
@@ -1291,8 +1292,7 @@ const defaultRecText=()=>"新生活グッズリスト\n"+
 const recNow=()=>recDraft===null?defaultRecText():recDraft;
 function renderRec(){recText.value=recNow();recReset.style.display=recDraft!==null&&recDraft!==defaultRecText()?"inline-block":"none"}
 recText.oninput=()=>{recDraft=recText.value;recReset.style.display=recDraft!==defaultRecText()?"inline-block":"none"};
-document.getElementById("recSend").onclick=()=>sendText(recNow(),"新生活グッズリスト",recText);
-document.getElementById("recCopy").onclick=()=>copyText(recNow(),"文章をコピーしました。",recText);
+document.getElementById("recSend").onclick=()=>copyAndShare(recNow(),"新生活グッズリスト",recText);
 recReset.onclick=()=>{recDraft=null;renderRec()};
 renderRec();
 
