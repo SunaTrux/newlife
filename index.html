@@ -320,10 +320,10 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
   <div class="card" style="padding:10px">
     <div class="search"><span class="search-ic" aria-hidden="true">🔍</span><input type="search" id="q" placeholder="アイテムを検索（例：レンジ、防災、エコ）" aria-label="アイテムを検索"></div>
     <div class="chips" id="allFilter" style="margin-top:8px">
-      <button class="chip on" data-v="">すべて</button><button class="chip" data-v="eco">♻️ エコ</button><button class="chip" data-v="cheap">💴 安価</button><button class="chip" data-v="1">ひとり向け</button><button class="chip" data-v="2">ふたり向け</button><button class="chip" data-v="on">🔌 家電</button><button class="chip" data-v="off">🍃 電気なし</button><button class="chip" data-v="sp">📌 指定</button><button class="chip" data-v="ret">🌙 引退したもの</button>
+      <button class="chip on" data-v="">すべて</button><button class="chip" data-v="eco">エコ</button><button class="chip" data-v="cheap">安価</button><button class="chip" data-v="1">ひとり向け</button><button class="chip" data-v="2">ふたり向け</button><button class="chip" data-v="on">家電</button><button class="chip" data-v="off">電気なし</button><button class="chip" data-v="sp">指定</button><button class="chip" data-v="ret">引退したもの</button>
     </div>
     <div class="chips" id="whenFilter" style="margin-top:6px">
-      <button class="chip on" data-v="">いつでも</button><button class="chip" data-v="now">🚨 入居日から</button><button class="chip" data-v="later">✨ 余裕があれば</button>
+      <button class="chip on" data-v="">いつでも</button><button class="chip" data-v="now">入居日から</button><button class="chip" data-v="later">余裕があれば</button>
     </div>
   </div>
   <p class="cnt" id="allCnt"></p>
@@ -484,11 +484,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.39.4';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.39.5';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.39.5",d:"2026-12-14",c:["おすすめと一覧の条件のボタンから絵文字をはずして、アイテムの絵が目立つように"]},
  {v:"1.39.4",d:"2026-12-14",c:["ホットサンドメーカー・ホットプレート・保存容器セット・スイッチ付き延長コード・室内物干し・間接照明のアイコンを、実物に近い絵に変更"]},
  {v:"1.39.3",d:"2026-12-14",c:["「このアプリを友達に勧める」の最初の文章を、短く分かりやすく"]},
  {v:"1.39.2",d:"2026-12-14",c:["ペアのマグカップ・コンパクトなバスタオル・Ankerの電源タップ・ブランケット・コードレス掃除機・電気ケトルのアイコンを、実物に近い絵に変更"]},
@@ -739,7 +740,7 @@ function renderPersons(){
     ${n===2?`<h3>${i+1}人目</h3>`:""}
     <div class="lbl">性別</div>${chipRow("gender",GENDERS,p.gender)}
     <div class="lbl">年代</div>${chipRow("age",AGES,p.age)}
-    <div class="lbl">星座</div>${chipRow("zodiac",ZODIAC.map(z=>[z[0],z[1]]),p.zodiac)}
+    <div class="lbl">星座</div>${chipRow("zodiac",ZODIAC.map(z=>[z[0],z[1].replace(/^\S+\s/,"")]),p.zodiac)}
     <div class="lbl">性格（いくつでも）</div><div class="chips" data-k="persona">${PERSONA_OPTS.map(o=>`<button class="chip ${p.persona.includes(o[0])?"on":""}" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>
   </div>`).join("");
 }
