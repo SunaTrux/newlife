@@ -496,11 +496,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.41.0';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
-const APP_RELEASE_DATE = '2026-12-14';
+const APP_VERSION = '1.41.1';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_RELEASE_DATE = '2026-12-15';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.41.1",d:"2026-12-15",c:["骨盤サポートチェアの紹介文を変更し、参考になるメーカー（MTG Style）のリンクを追加"]},
  {v:"1.41.0",d:"2026-12-14",c:["共有タブに「✉️ 作者に送る」を追加。選んだリストが入った状態でレビューのフォームが開き、作者に気軽に送れます"]},
  {v:"1.40.17",d:"2026-12-14",c:["共有の「送るもの」の「全マイリスト」を「全て」に"]},
  {v:"1.40.16",d:"2026-12-14",c:["共有の「送るもの」「時期」の並びを「全て」が先頭になるように。「友達」と「友だち」の表記を「友だち」にそろえました"]},
@@ -664,7 +665,7 @@ const ITEMS=[
  {n:"100均のシャワードリップ",dm:"ドリッパーとの相性で合わないことがある。お湯の落ち方の調整はできない。",w:"later",i:"svg:showerdrip",d:"ドリッパーにのせてお湯を注ぐだけ。ゆっくりお湯が落ちている間に別のことができる。",p:[1,2],t:["lazy","relax","thrift"],e:["water","air"],a:[20,30,40,50,60],c:["cheap"]},
  {n:"コジット ダンボールストッカー",dm:"針の先がとがっているのでケガに注意。厚い段ボールは刺しにくい。",sp:1,w:"later",i:"svg:stocker",d:"たまりがちなダンボールをすっきり収納。ダンボールストッカーならコジットのものがベスト。使い方はインスタなどで見てみて。",p:[1,2],t:["clean","picky"],e:["earth"],a:[20,30,40,50,60],c:["eco"],l:{t:"コジット 公式ページ",u:"https://www.cogit.co.jp/goods/10597"}},
  {n:"ポータブル電源",dm:"高価で重い。ときどき充電しておかないといざという時に使えない。",el:1,w:"later",i:"svg:power",d:"停電時もスマホの充電や家電が使える。キャンプや車中泊など屋外でも活躍。",p:[1,2],t:["active","picky"],e:["fire","earth"],a:[20,30,40,50,60]},
- {n:"骨盤サポートチェア",dm:"椅子の形によっては合わない。長時間座ると逆に疲れることも。",w:"later",i:"svg:backpain",d:"普通の椅子もこれがあるとテレワーク対応に。高価で大きいゲーミングチェアの前に試してみて。",p:[1,2],t:["indoor","picky","thrift"],e:["earth","water"],a:[20,30,40,50,60],c:["cheap"]},
+ {n:"骨盤サポートチェア",dm:"椅子の形によっては合わない。長時間座ると逆に疲れることも。",w:"later",i:"svg:backpain",d:"普通のイスの上に乗っけられるイス。これで食卓のイスもテレワーク対応に。ビジネスチェアやゲーミングチェア買う前に試してみて。",p:[1,2],t:["indoor","picky","thrift"],e:["earth","water"],a:[20,30,40,50,60],c:["cheap"],l:{t:"参考：MTG Style（姿勢サポートシート）",u:"https://www.mtg.gr.jp/brands/wellness/product/style/"}},
  {n:"着ぐるみ",dm:"暑い時期は着られない。洗濯して乾くまでに時間がかかる。",w:"later",i:"svg:kigurumi",d:"楽しい！部屋着にすれば冬もぬくぬく。友だちが来た日や写真撮影にも。",d2:"楽しい！おそろいで着れば部屋着の時間がもっと楽しく。冬もぬくぬく。",p:[1,2],t:["relax","indoor"],e:["fire","water","air"],a:[20,30,40]},
  {n:"服のミスト（衣類用しわ取りスプレー）",dm:"深いシワは取りきれない。水に弱い素材には使えない。",sp:1,w:"now",i:"svg:mist",d:"シュッとかけて手でのばすだけでシワがとれる。アイロンもスチーマーも出さずに、朝の身支度がすぐ終わる。",p:[1,2],t:["lazy","picky"],e:["air","fire"],a:[20,30,40,50,60],c:["cheap"],l:{t:"花王 スタイルケア 服のミスト",u:"https://www.kao-kirei.com/ja/item/khg/stylecare/4901301217967/"}},
  {n:"水回りの防水テープ",dm:"はがすときに跡が残ることがある。テープの下にカビが出たら貼り替えが必要。",w:"now",i:"svg:tape",d:"洗面所・キッチン・お風呂のすき間に、入居時に貼っておくとカビ防止に。賃貸でも安心。",p:[1,2],t:["clean","picky","thrift"],e:["earth","water"],a:[20,30,40,50,60],c:["cheap"]},
