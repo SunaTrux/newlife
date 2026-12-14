@@ -488,11 +488,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.12';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.40.13';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.40.13",d:"2026-12-14",c:["v1.40.11 の変更（時期未定を「余裕があれば」にそろえる）を取り消し、元の動きに戻しました"]},
  {v:"1.40.12",d:"2026-12-14",c:["送る内容のプレビューから、アプリのURLと取り込み方の文をはずしました（「コピーして送る」のときだけ最後に付きます）"]},
  {v:"1.40.11",d:"2026-12-14",c:["マイリストで時期が決まっていなかったもの（ワイヤレスイヤホンなど）を「余裕があれば」に。これからも、どちらかの時期に必ず入るように"]},
  {v:"1.40.10",d:"2026-12-14",c:["「このアプリを友達に勧める」のボタンを「送る」1つに（押すと文章をコピーして、共有画面も開きます）"]},
@@ -698,13 +699,11 @@ function cleanMine(arr){
     const name=str(m.name,LIM.name).trim();if(!name)continue;
     out.push({id:str(m.id,40)||uid(),name,memo:str(m.memo,LIM.memo),ep:str(m.ep,LIM.memo),
       good:m.good===true,bad:m.bad===true&&m.good!==true,fgood:m.fgood===true,fbad:m.fbad===true,
-      w:m.w==="now"?"now":"later",from:str(m.from,LIM.from)});   // 時期が決まっていないものは「余裕があれば」
+      w:(m.w==="now"||m.w==="later")?m.w:"",from:str(m.from,LIM.from)});
   }
   return out;
 }
 let mine=cleanMine(store.get("ssg_list",[]));
-// 時期が決まっていなかった古いデータは「余裕があれば」にして保存し直す
-try{const raw=store.get("ssg_list",[]);if(Array.isArray(raw)&&raw.some(m=>m&&m.w!=="now"&&m.w!=="later"))store.set("ssg_list",mine)}catch(e){}
 mine.forEach(m=>{if(m.w==="month")m.w="later"});
 // 年代は3つ：20〜30代／40〜50代／60代〜（前の10年ごとの選択は近いほうに寄せる）
 const AGES_OK=["20","40","60"];
@@ -1025,7 +1024,7 @@ document.getElementById("mine").addEventListener("click",e=>{
   if(e.target.closest(".star")){m.good=!m.good;if(m.good)m.bad=false;save();keepScroll(renderMine)}
   // 失敗エピソード欄は出すだけ（自動で入力状態にすると、キーボードが開いて画面が動いてしまうため）
   if(e.target.closest(".bad")){m.bad=!m.bad;if(m.bad)m.good=false;save();keepScroll(renderMine)}
-  const wb=e.target.closest(".wbtn");if(wb){if(m.w!==wb.dataset.w){m.w=wb.dataset.w;save();keepScroll(renderMine)}}
+  const wb=e.target.closest(".wbtn");if(wb){m.w=m.w===wb.dataset.w?"":wb.dataset.w;save();keepScroll(renderMine)}
   if(e.target.closest(".del")){
     if(card.dataset.confirm){mine=mine.filter(x=>x!==m);save();updateBadge();renderMine()}
     else{card.dataset.confirm=1;e.target.textContent="削除？";setTimeout(()=>{if(card.isConnected){delete card.dataset.confirm;e.target.textContent="✕"}},2500)}
@@ -1039,7 +1038,7 @@ document.getElementById("mine").addEventListener("input",e=>{
 document.getElementById("addBtn").onclick=()=>{
   const n=document.getElementById("newName"),mm=document.getElementById("newMemo");
   const name=n.value.trim();if(!name){n.focus();return}
-  mine.unshift({id:uid(),name,memo:mm.value.trim(),good:false,from:"",w:"later"});save();updateBadge();
+  mine.unshift({id:uid(),name,memo:mm.value.trim(),good:false,from:""});save();updateBadge();
   n.value="";mm.value="";renderMine();toast("追加しました");
 };
 
@@ -1210,7 +1209,7 @@ function mergeItems(raw,from){
   items.forEach(it=>{
     const ex=mine.find(m=>m.name===it.name);
     if(ex){ if(it.memo&&!ex.memo.includes(it.memo))ex.memo+=(ex.memo?"\n":"")+(from?from+"：":"")+it.memo; }
-    else{mine.push({id:uid(),name:it.name,memo:(it.memo+(it.ep?(it.memo?"\n":"")+"失敗："+it.ep:"")),good:false,fgood:it.good,fbad:it.bad,w:it.w||(ITEMS.find(x=>x.n===it.name)||{}).w||"later",from:from||"友だち"});add++}
+    else{mine.push({id:uid(),name:it.name,memo:(it.memo+(it.ep?(it.memo?"\n":"")+"失敗："+it.ep:"")),good:false,fgood:it.good,fbad:it.bad,w:it.w||(ITEMS.find(x=>x.n===it.name)||{}).w||"",from:from||"友だち"});add++}
   });
   save();updateBadge();renderMine();
   toast(`${add}件追加しました${items.length-add?`（${items.length-add}件は既存にメモを追記）`:""}`);
