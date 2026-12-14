@@ -385,6 +385,8 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <p class="hint" style="margin:6px 0 0">相手がリンクを押すだけで、このアプリが開いてマイリストに追加できます。</p>
     <button class="btn sub" id="sendBtn">📋 コピーして送る</button>
     <p class="hint">テキストの最後には、アプリのURLと取り込み方（「共有」→「取り込む」に貼り付け）が付きます。</p>
+    <button class="btn sub" id="authorBtn" style="margin-top:4px">✉️ 作者に送る</button>
+    <p class="hint">上の内容がレビューのフォームに入った状態で開きます。送る前にフォームで確認・修正できます。フォームのサービス（Tally）を通して作者に届きます。</p>
   </div>
   <div class="card">
     <h2>📥 友だちのリストを取り込む</h2>
@@ -494,11 +496,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.17';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.41.0';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.41.0",d:"2026-12-14",c:["共有タブに「✉️ 作者に送る」を追加。選んだリストが入った状態でレビューのフォームが開き、作者に気軽に送れます"]},
  {v:"1.40.17",d:"2026-12-14",c:["共有の「送るもの」の「全マイリスト」を「全て」に"]},
  {v:"1.40.16",d:"2026-12-14",c:["共有の「送るもの」「時期」の並びを「全て」が先頭になるように。「友達」と「友だち」の表記を「友だち」にそろえました"]},
  {v:"1.40.15",d:"2026-12-14",c:["設定の「作者へお手紙を送る」を「作者へレビューを送る」に変更"]},
@@ -1290,6 +1293,21 @@ function feedbackDeviceInfo(){
   return parts.join(" / ");
 }
 const feedbackUrl=()=>FEEDBACK_URL+"?app="+encodeURIComponent(FEEDBACK_APP_NAME)+"&version="+encodeURIComponent(APP_VERSION)+"&device="+encodeURIComponent(feedbackDeviceInfo());
+// 作者に送る：今のプレビューの中身を、レビューのフォームの「送るリスト」欄に入れて開く
+// （URLに入れるので長さに上限あり。長いときは行の切れ目で切って「…ほか○件」を付ける）
+const AUTHOR_LIST_MAX=600;
+function authorListText(){
+  const t=document.getElementById("exp").value.replace(/\s+$/,"");
+  if(t.length<=AUTHOR_LIST_MAX)return t;
+  const lines=t.split("\n");let out="",rest=0;
+  for(const l of lines){if(rest||out.length+l.length+1>AUTHOR_LIST_MAX){if(/^- /.test(l))rest++;continue}out+=(out?"\n":"")+l}
+  return out+(rest?`\n…ほか${rest}件（長いので省略）`:"");
+}
+document.getElementById("authorBtn").onclick=()=>{
+  if(!mine.length){toast("マイリストにアイテムがありません");return}
+  const url=feedbackUrl()+"&list="+encodeURIComponent(authorListText());
+  const w=window.open(url,"_blank","noopener");if(!w)location.href=url;
+};
 function renderFeedback(){document.getElementById("fbInfo").textContent="v"+APP_VERSION+" / "+feedbackDeviceInfo();document.getElementById("fbLink").href=feedbackUrl()}
 document.getElementById("gearBtn").onclick=()=>{renderInstall();renderUpdBox();renderFeedback();renderUndo();document.getElementById("placeNow").textContent=placeJa();sm.classList.add("on");document.documentElement.style.overflow="hidden";sm.querySelector(".full-body").scrollTop=0};
 const closeSet=()=>{sm.classList.remove("on");document.documentElement.style.overflow=""};
