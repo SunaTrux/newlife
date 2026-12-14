@@ -501,11 +501,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.41.5';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.41.6';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-15';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.41.6",d:"2026-12-15",c:["「一人暮らし」「2人暮らし」の表記を「ひとり暮らし」「ふたり暮らし」にそろえました"]},
  {v:"1.41.5",d:"2026-12-15",c:["共有タブの「全て」を「すべて」に（ほかの画面と表記をそろえました）"]},
  {v:"1.41.4",d:"2026-12-15",c:["ワイヤレスイヤホンをふたり暮らし向けに。コードレススティック掃除機の紹介文を、人数に関係なく読める文に"]},
  {v:"1.41.3",d:"2026-12-15",c:["マイリストの名前から一覧に移動したとき、「‹ マイリストに戻る」で元のアイテムの場所にすぐ戻れるように"]},
@@ -1340,7 +1341,7 @@ document.getElementById("histBtn").onclick=()=>{renderHist(true);vm.querySelecto
 const recText=document.getElementById("recText"),recReset=document.getElementById("recReset");
 let recDraft=null;
 const defaultRecText=()=>"新生活グッズリスト\n"+
-  "新生活にぴったりのグッズを選んでくれるアプリです。一人暮らしから2人暮らしまで対応。使ってみて本当にあって良かったもの・失敗だったものをマイリストで整理して、友だちと送り合えます。\nホーム画面に追加すると、アプリのように使えます。入力したデータは端末のブラウザ内だけに保存され、サーバーには送られません。\n"+SHARE_URL;
+  "新生活にぴったりのグッズを選んでくれるアプリです。ひとり暮らしからふたり暮らしまで対応。使ってみて本当にあって良かったもの・失敗だったものをマイリストで整理して、友だちと送り合えます。\nホーム画面に追加すると、アプリのように使えます。入力したデータは端末のブラウザ内だけに保存され、サーバーには送られません。\n"+SHARE_URL;
 const recNow=()=>recDraft===null?defaultRecText():recDraft;
 function renderRec(){recText.value=recNow();recReset.style.display=recDraft!==null&&recDraft!==defaultRecText()?"inline-block":"none"}
 recText.oninput=()=>{recDraft=recText.value;recReset.style.display=recDraft!==defaultRecText()?"inline-block":"none"};
