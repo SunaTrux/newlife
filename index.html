@@ -405,7 +405,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
       ★ は「あって良かった」、❌ は失敗、🚨✨ は買う時期、<code>:</code> のあとはメモです。</p>
   </div>
   <div class="card">
-    <h2>💌 このアプリを友だちに勧める</h2>
+    <h2>✉️ このアプリを友だちにおすすめする</h2>
     <p class="hint" style="margin-top:0">友だちに、このアプリのURLと簡単な説明を送れます。送る前に、文章を確認・書きかえできます。</p>
     <textarea id="recText" rows="8" aria-label="送る文章" style="font-family:inherit;margin-top:8px"></textarea>
     <button class="btn" id="recSend">送る</button>
@@ -501,11 +501,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.41.6';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.41.7';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-15';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.41.7",d:"2026-12-15",c:["共有タブの見出しを「✉️ このアプリを友だちにおすすめする」に"]},
  {v:"1.41.6",d:"2026-12-15",c:["「一人暮らし」「2人暮らし」の表記を「ひとり暮らし」「ふたり暮らし」にそろえました"]},
  {v:"1.41.5",d:"2026-12-15",c:["共有タブの「全て」を「すべて」に（ほかの画面と表記をそろえました）"]},
  {v:"1.41.4",d:"2026-12-15",c:["ワイヤレスイヤホンをふたり暮らし向けに。コードレススティック掃除機の紹介文を、人数に関係なく読める文に"]},
