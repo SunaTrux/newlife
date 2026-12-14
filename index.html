@@ -483,11 +483,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.1';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.40.2';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.40.2",d:"2026-12-14",c:["マイリストの「入居日から／余裕があれば」ボタンから絵文字をはずしました"]},
  {v:"1.40.1",d:"2026-12-14",c:["マイリストの絞り込みから「入居日から」をはずしました"]},
  {v:"1.40.0",d:"2026-12-14",c:["絵文字だったアイテムのアイコン44個を、すべて実物に近い絵に変更（食洗機・ドラム式洗濯乾燥機・衣類スチーマー・サーキュレーター・プロジェクターなど）"]},
  {v:"1.39.7",d:"2026-12-14",c:["アイテムのカードのタグからも絵文字をはずしました"]},
@@ -992,7 +993,7 @@ function renderMine(){
     <div class="nm">${ITEMS.some(x=>x.n===m.name)?`<button class="nm-link" aria-label="${esc(m.name)}を一覧で見る">${esc(m.name)}<span aria-hidden="true"> ›</span></button>`:esc(m.name)}${m.from?`<span class="from">from ${esc(m.from)}${m.fgood?" ★":""}${m.fbad?" 失敗":""}</span>`:""}</div>
     <button class="del" aria-label="削除">✕</button></div>
     <div class="rate" role="radiogroup" aria-label="使ってみてどうだった？"><button class="star ${m.good?"on":""}" role="radio" aria-checked="${!!m.good}">⭐️ あって良かった</button><button class="bad ${m.bad?"on":""}" role="radio" aria-checked="${!!m.bad}">❌ 失敗だった</button></div>
-    <div class="when" >${Object.keys(WHEN).map(k=>`<button class="wbtn ${m.w===k?"on "+k:""}" data-w="${k}">${WHEN[k]}</button>`).join("")}</div>
+    <div class="when" >${Object.keys(WHEN).map(k=>`<button class="wbtn ${m.w===k?"on "+k:""}" data-w="${k}">${WHEN_TXT[k]}</button>`).join("")}</div>
     <textarea class="memo" rows="1" placeholder="メモ（どこで買った・良かった点など）">${esc(m.memo)}</textarea>
     ${m.bad?`<textarea class="memo ep" rows="2" placeholder="失敗エピソード（何がダメだった？次はどうする？）">${esc(m.ep||"")}</textarea>`:""}</div>`).join("");
 }
