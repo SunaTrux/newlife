@@ -166,6 +166,10 @@ textarea{min-height:140px;font-family:ui-monospace,Menlo,monospace;font-size:16p
 .dm-body{margin-top:6px;padding:8px 10px;border-radius:8px;background:#fbf3e6;border-left:3px solid #e8b56b;font-size:12.5px;line-height:1.6;color:#6b5a45}
 .totop{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));z-index:15;border:none;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-size:13px;font-weight:700;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
 .totop.on{opacity:.92;transform:none;pointer-events:auto}
+/* マイリストから一覧に移動したとき：もとの場所に戻るボタン */
+.backmine{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));z-index:15;border:none;border-radius:999px;background:var(--main);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none}
+.backmine.on{display:block}
+.mine.flash{animation:flash 1.6s ease-out}
 /* アプリ定型12：PCのときだけ「スマホで開く」を出す */
 .pc-only{display:none}
 @media (min-width:760px) and (hover:hover) and (pointer:fine){.pc-only{display:block}}
@@ -485,6 +489,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
   <p>スマホのカメラで読み取ると、このアプリが開きます。</p>
 </aside>
 <button class="totop" id="toTop" aria-label="先頭に戻る">↑ 先頭に戻る</button>
+<button class="backmine" id="backMine">‹ マイリストに戻る</button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -496,11 +501,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.41.2';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.41.3';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-15';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.41.3",d:"2026-12-15",c:["マイリストの名前から一覧に移動したとき、「‹ マイリストに戻る」で元のアイテムの場所にすぐ戻れるように"]},
  {v:"1.41.2",d:"2026-12-15",c:["骨盤サポートチェアのアイコンを、イスの上に乗せるタイプの絵に変更"]},
  {v:"1.41.1",d:"2026-12-15",c:["骨盤サポートチェアの紹介文を変更し、参考になるメーカー（MTG Style）のリンクを追加"]},
  {v:"1.41.0",d:"2026-12-14",c:["共有タブに「✉️ 作者に送る」を追加。選んだリストが入った状態でレビューのフォームが開き、作者に気軽に送れます"]},
@@ -762,8 +768,17 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   if(b.dataset.tab==="list")renderMine();
   if(b.dataset.tab==="all")renderAll();
   if(b.dataset.tab==="share")renderExport();
+  if(b.dataset.tab!=="all")setBackMine(null);   // 一覧から離れたら「マイリストに戻る」は消す
   window.scrollTo(0,0);
 });
+// マイリストの名前から一覧に飛んだとき、そのアイテムの場所へすぐ戻れるようにする
+let backMineId=null;const backMine=document.getElementById("backMine");
+function setBackMine(id){backMineId=id;backMine.classList.toggle("on",!!id)}
+backMine.onclick=()=>{
+  const id=backMineId;goTab("list");
+  const el=[...document.querySelectorAll("#mine .mine")].find(x=>x.dataset.id===id);if(!el)return;
+  el.scrollIntoView({block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+};
 
 // ===== 質問チップ =====
 const AGES=[["20","20〜30代"],["40","40〜50代"],["60","60代〜"]];
@@ -1036,7 +1051,7 @@ document.getElementById("mineNext").addEventListener("click",e=>{
 });
 document.getElementById("mine").addEventListener("click",e=>{
   const card=e.target.closest(".mine");if(!card)return;const m=mine.find(x=>x.id===card.dataset.id);
-  if(e.target.closest(".nm-link")){showInAll(m.name);return}
+  if(e.target.closest(".nm-link")){showInAll(m.name);setBackMine(m.id);return}
   if(e.target.closest(".star")){m.good=!m.good;if(m.good)m.bad=false;save();keepScroll(renderMine)}
   // 失敗エピソード欄は出すだけ（自動で入力状態にすると、キーボードが開いて画面が動いてしまうため）
   if(e.target.closest(".bad")){m.bad=!m.bad;if(m.bad)m.good=false;save();keepScroll(renderMine)}
