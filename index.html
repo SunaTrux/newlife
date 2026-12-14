@@ -378,7 +378,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <button class="btn" id="linkBtn">🔗 リンクで送る</button>
     <p class="hint" style="margin:6px 0 0">相手がリンクを押すだけで、このアプリが開いてマイリストに追加できます。</p>
     <button class="btn sub" id="sendBtn">📋 コピーして送る</button>
-    <p class="hint">テキストは、相手に「共有」→「取り込む」へ貼り付けてもらう形です。</p>
+    <p class="hint">テキストの最後には、アプリのURLと取り込み方（「共有」→「取り込む」に貼り付け）が付きます。</p>
   </div>
   <div class="card">
     <h2>📥 友だちのリストを取り込む</h2>
@@ -488,11 +488,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.11';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.40.12';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.40.12",d:"2026-12-14",c:["送る内容のプレビューから、アプリのURLと取り込み方の文をはずしました（「コピーして送る」のときだけ最後に付きます）"]},
  {v:"1.40.11",d:"2026-12-14",c:["マイリストで時期が決まっていなかったもの（ワイヤレスイヤホンなど）を「余裕があれば」に。これからも、どちらかの時期に必ず入るように"]},
  {v:"1.40.10",d:"2026-12-14",c:["「このアプリを友達に勧める」のボタンを「送る」1つに（押すと文章をコピーして、共有画面も開きます）"]},
  {v:"1.40.9",d:"2026-12-14",c:["共有タブの説明文を変更"]},
@@ -1063,7 +1064,7 @@ function renderExport(){
     const groups=[["now",WHEN_TXT.now],["later",WHEN_TXT.later],["","時期未定"]];
     md+=groups.map(([k,title])=>{const g=list.filter(m=>(m.w||"")===k);return g.length?`## ${title}\n${g.map(m=>line(m,false)).join("\n")}`:""}).filter(Boolean).join("\n\n");
   }
-  if(withLink.checked)md+=`\n\n新生活グッズリストのアプリで作ったリストです。アプリを開いて「共有」→「取り込む」に貼り付けると、マイリストに追加できます。\n${SHARE_URL}`;
+  // アプリのURLと取り込み方は「コピーして送る」のときだけ最後に付ける（リンクで送るときは不要なので、プレビューには出さない）
   const expEl=document.getElementById("exp");expEl.value=md+"\n";fitExp(expEl);
 }
 // 付けるもの：時期・メモ・失敗談・商品URL・このアプリのリンク（チップで切り替え。最初はすべてオン）
@@ -1166,7 +1167,8 @@ function copyAndShare(text,title,t){
   if(navigator.share)navigator.share({title,text}).catch(err=>{if(err&&err.name==="AbortError")copied.then(ok=>ok&&toast("コピーしました"));else fallback()});
   else fallback();
 }
-document.getElementById("sendBtn").onclick=()=>{const t=document.getElementById("exp");copyAndShare(t.value,"新生活グッズのリスト",t)};
+const TEXT_FOOTER=`\n\n新生活グッズリストのアプリで作ったリストです。アプリを開いて「共有」→「取り込む」に貼り付けると、マイリストに追加できます。\n${SHARE_URL}`;
+document.getElementById("sendBtn").onclick=()=>{const t=document.getElementById("exp");copyAndShare(t.value.replace(/\s+$/,"")+TEXT_FOOTER+"\n","新生活グッズのリスト",t)};
 function parseMd(text){
   let from="",curW="";const items=[];
   text.split(/\r?\n/).forEach(line=>{
