@@ -96,6 +96,11 @@ h2{font-size:15px;margin:0 0 10px}
 .add.done{border-color:var(--leaf);color:var(--leaf)}
 input[type=text],input[type=search],textarea{-webkit-appearance:none;appearance:none;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
 textarea{min-height:140px;font-family:ui-monospace,Menlo,monospace;font-size:16px;line-height:1.6}
+#expMode{flex-wrap:nowrap}
+#expMode .chip{flex:1 1 auto;min-width:0;padding:7px 6px;white-space:nowrap;text-align:center}
+@media (max-width:380px){#expMode{gap:4px}#expMode .chip{font-size:12px;padding:7px 3px;letter-spacing:-.03em}}
+@media (max-width:340px){#expMode{flex-wrap:wrap}}
+#exp{min-height:220px;font-family:inherit;font-size:15px;line-height:1.75;background:var(--soft);border-color:transparent;padding:12px 14px;resize:vertical;white-space:pre-wrap}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .mine .top{display:flex;align-items:center;gap:8px}
 .mine .mic{font-size:22px;line-height:1;width:28px;text-align:center;flex:none}
@@ -356,19 +361,19 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <div class="lbl">送るもの</div>
     <div class="chips" id="expMode">
       <button class="chip on" data-m="good">⭐️ あって良かった</button>
-      <button class="chip" data-m="bad">❌ 失敗したもの</button>
+      <button class="chip" data-m="bad">❌ 失敗だった</button>
       <button class="chip" data-m="all">全マイリスト</button>
     </div>
     <div class="lbl">時期</div>
-    <div class="chips" id="expWhen"><button class="chip" data-w="now">🚨 入居日から</button><button class="chip" data-w="later">✨ 余裕があれば</button><button class="chip" data-w="">全て</button></div>
+    <div class="chips" id="expWhen"><button class="chip" data-w="now">入居日から</button><button class="chip" data-w="later">余裕があれば</button><button class="chip" data-w="">全て</button></div>
     <div class="lbl">いっしょに送るもの</div>
     <div class="chips" id="expOpts"><button class="chip" data-o="memo">📝 マイメモ</button><button class="chip" data-o="ep">💬 マイ失敗談</button><button class="chip" data-o="url">🔗 商品URL</button></div>
     <div style="height:8px"></div>
-    <textarea id="exp" readonly></textarea>
+    <textarea id="exp" readonly aria-label="送る内容のプレビュー"></textarea>
     <p class="hint" style="margin:6px 0 0">👀 この内容が、そのまま相手に見えます。メモに人に見せたくないことが書いてあれば、送る前に確かめてね。</p>
     <button class="btn" id="linkBtn">🔗 リンクで送る</button>
     <p class="hint" style="margin:6px 0 0">相手がリンクを押すだけで、このアプリが開いてマイリストに追加できます。</p>
-    <div class="row"><button class="btn sub" id="sendBtn">テキストで送る</button><button class="btn sub" id="copyBtn">コピーする</button></div>
+    <button class="btn sub" id="sendBtn">📋 コピーして送る</button>
     <p class="hint">テキストは、相手に「共有」→「取り込む」へ貼り付けてもらう形です。</p>
   </div>
   <div class="card">
@@ -479,11 +484,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.39.0';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.39.1';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.39.1",d:"2026-12-14",c:["共有の「失敗したもの」を「失敗だった」に（マイリストと同じ言い方に）","共有の送る内容のプレビューを、広く読みやすく","「テキストで送る」と「コピーする」を「コピーして送る」にまとめました"]},
  {v:"1.39.0",d:"2026-12-14",c:["マイリストで名前を押すと、一覧のそのアイテムに移動できるように","共有の「時期」を「入居日から／余裕があれば／全て」の順に","「いっしょに送るもの」を「マイメモ／マイ失敗談／商品URL」に（テキストには、いつもアプリのリンクが付きます）"]},
  {v:"1.38.3",d:"2026-12-14",c:["共有の「送るもの」の名前を「⭐️ あって良かった」「全マイリスト」に変更"]},
  {v:"1.38.2",d:"2026-12-14",c:["コジット ダンボールストッカーのアイコンを、実物に近い絵に変更"]},
@@ -978,7 +984,7 @@ function renderExport(){
     md+=groups.map(([k,title])=>{const g=list.filter(m=>(m.w||"")===k);return g.length?`## ${title}\n${g.map(m=>line(m,false)).join("\n")}`:""}).filter(Boolean).join("\n\n");
   }
   if(withLink.checked)md+=`\n\n新生活グッズリストのアプリで作ったリストです。アプリを開いて「共有」→「取り込む」に貼り付けると、マイリストに追加できます。\n${SHARE_URL}`;
-  document.getElementById("exp").value=md+"\n";
+  const expEl=document.getElementById("exp");expEl.value=md+"\n";fitExp(expEl);
 }
 // 付けるもの：時期・メモ・失敗談・商品URL・このアプリのリンク（チップで切り替え。最初はすべてオン）
 const withLink={checked:true};   // 「アプリのリンク」の切りかえはなくした。テキストには常にアプリのURLを付ける
@@ -1060,6 +1066,8 @@ function checkPackHash(){
 }
 window.addEventListener("hashchange",checkPackHash);
 const itemUrl=name=>{const it=ITEMS.find(x=>x.n===name);return it&&it.l?it.l.u:""};
+// 共有のプレビュー：中身の長さに合わせて高さを決める（長いときは画面の6割まで、その先は中でスクロール）
+function fitExp(el){if(!el.offsetParent)return;el.style.height="auto";el.style.height=Math.min(el.scrollHeight+4,Math.round(innerHeight*.6))+"px"}
 async function copyText(text,okMsg,ta){
   try{await navigator.clipboard.writeText(text);toast(okMsg);return true}
   catch(e){if(ta){ta.focus();ta.select();toast("選択しました。長押しでコピーしてね")}return false}
@@ -1071,8 +1079,14 @@ async function sendText(text,title,ta){
     copyText(text,"送れなかったので、文章をコピーしました。LINEなどに貼り付けて送ってください。",ta);
   }else copyText(text,"この端末では直接送れないので、文章をコピーしました。LINEやメールに貼り付けて送ってください。",ta);
 }
-document.getElementById("copyBtn").onclick=()=>{const t=document.getElementById("exp");copyText(t.value,"コピーしました",t)};
-document.getElementById("sendBtn").onclick=()=>{const t=document.getElementById("exp");sendText(t.value,"新生活グッズのリスト",t)};
+// コピーして送る：まずコピーしておき、送れる端末ではそのまま共有画面も開く（共有画面で送らなくても、貼り付けて送れる）
+document.getElementById("sendBtn").onclick=()=>{
+  const t=document.getElementById("exp"),text=t.value;
+  const copied=navigator.clipboard?navigator.clipboard.writeText(text).then(()=>true,()=>false):Promise.resolve(false);
+  const fallback=()=>copied.then(ok=>{if(ok)toast("コピーしました。LINEやメールに貼り付けて送ってね");else{t.focus();t.select();toast("選択しました。長押しでコピーしてね")}});
+  if(navigator.share)navigator.share({title:"新生活グッズのリスト",text}).catch(err=>{if(err&&err.name==="AbortError")copied.then(ok=>ok&&toast("コピーしました"));else fallback()});
+  else fallback();
+};
 function parseMd(text){
   let from="",curW="";const items=[];
   text.split(/\r?\n/).forEach(line=>{
