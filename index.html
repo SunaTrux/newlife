@@ -370,7 +370,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <input type="text" id="myName" placeholder="例）わたし">
     <div class="lbl">送るもの</div>
     <div class="chips" id="expMode">
-      <button class="chip" data-m="all">全マイリスト</button>
+      <button class="chip" data-m="all">全て</button>
       <button class="chip on" data-m="good">⭐️ あって良かった</button>
       <button class="chip" data-m="bad">❌ 失敗だった</button>
     </div>
@@ -494,11 +494,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.16';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.40.17';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.40.17",d:"2026-12-14",c:["共有の「送るもの」の「全マイリスト」を「全て」に"]},
  {v:"1.40.16",d:"2026-12-14",c:["共有の「送るもの」「時期」の並びを「全て」が先頭になるように。「友達」と「友だち」の表記を「友だち」にそろえました"]},
  {v:"1.40.15",d:"2026-12-14",c:["設定の「作者へお手紙を送る」を「作者へレビューを送る」に変更"]},
  {v:"1.40.14",d:"2026-12-14",c:["設定の「データ初期化」を、ふだんは閉じておくように（見出しを押すと開きます）"]},
