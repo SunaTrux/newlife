@@ -349,9 +349,9 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <input type="text" id="myName" placeholder="例）わたし">
     <div class="lbl">送るもの</div>
     <div class="chips" id="expMode">
-      <button class="chip on" data-m="good">⭐️ 良かったもの</button>
+      <button class="chip on" data-m="good">⭐️ あって良かった</button>
       <button class="chip" data-m="bad">❌ 失敗したもの</button>
-      <button class="chip" data-m="all">📋 マイリストすべて</button>
+      <button class="chip" data-m="all">全マイリスト</button>
     </div>
     <div class="lbl">時期</div>
     <div class="chips" id="expWhen"><button class="chip" data-w="">両方</button><button class="chip" data-w="now">🚨 入居日から</button><button class="chip" data-w="later">✨ 余裕があれば</button></div>
@@ -473,11 +473,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.38.2';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.38.3';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.38.3",d:"2026-12-14",c:["共有の「送るもの」の名前を「⭐️ あって良かった」「全マイリスト」に変更"]},
  {v:"1.38.2",d:"2026-12-14",c:["コジット ダンボールストッカーのアイコンを、実物に近い絵に変更"]},
  {v:"1.38.1",d:"2026-12-10",c:["おすすめタブの説明文を変更（おすすめのアイテムが入れ替わったときは、そのことをお知らせ）"]},
  {v:"1.38.0",d:"2026-12-10",c:["「このアプリを友達に勧める」を、設定から共有タブ（一番下）に移動"]},
