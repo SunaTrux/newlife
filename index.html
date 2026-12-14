@@ -67,6 +67,7 @@ main{max-width:640px;margin:0 auto;padding:12px 12px calc(80px + env(safe-area-i
 section{display:none}section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
 h2{font-size:15px;margin:0 0 10px}
+.area-h{margin:18px 2px 8px}
 .lbl{font-size:12px;color:var(--sub);margin:12px 0 6px;font-weight:700}
 .lbl:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -341,6 +342,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <input type="text" id="newMemo" placeholder="メモ（任意）例）床がいつもきれい" style="margin-top:8px">
     <button class="btn" id="addBtn">追加する</button>
   </div>
+  <h2 class="area-h">アイテムを整理</h2>
   <div class="chips" id="filter" style="margin-bottom:10px">
     <button class="chip on" data-f="all">すべて</button>
     <button class="chip" data-f="good">⭐️ あって良かった</button>
@@ -485,11 +487,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.4';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.40.5';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.40.5",d:"2026-12-14",c:["マイリストの絞り込みの上に「アイテムを整理」の見出しを追加"]},
  {v:"1.40.4",d:"2026-12-14",c:["友だちに送るテキストの見出しから記号をはずしました（「入居日から」「余裕があれば」「時期未定」。失敗だったものも時期ごとに分けて送ります）"]},
  {v:"1.40.3",d:"2026-12-14",c:["マイリストの「入居日から／余裕があれば」を、「あって良かった／失敗だった」と同じ切りかえボタンの見た目に"]},
  {v:"1.40.2",d:"2026-12-14",c:["マイリストの「入居日から／余裕があれば」ボタンから絵文字をはずしました"]},
