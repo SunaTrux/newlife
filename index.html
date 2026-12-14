@@ -485,11 +485,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.3';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.40.4';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.40.4",d:"2026-12-14",c:["友だちに送るテキストの見出しから記号をはずしました（「入居日から」「余裕があれば」「時期未定」。失敗だったものも時期ごとに分けて送ります）"]},
  {v:"1.40.3",d:"2026-12-14",c:["マイリストの「入居日から／余裕があれば」を、「あって良かった／失敗だった」と同じ切りかえボタンの見た目に"]},
  {v:"1.40.2",d:"2026-12-14",c:["マイリストの「入居日から／余裕があれば」ボタンから絵文字をはずしました"]},
  {v:"1.40.1",d:"2026-12-14",c:["マイリストの絞り込みから「入居日から」をはずしました"]},
@@ -1045,10 +1046,9 @@ function renderExport(){
   let md=`# ${nm?nm+"の":""}${expMode==="good"?"あって良かった":expMode==="bad"?"失敗した":""}新生活グッズ\n\n`;
   const line=(m,withW)=>`- ${m.good?"★ ":""}${m.bad?"❌ ":""}${withW&&m.w?WHEN_ICON[m.w]+" ":""}${flat(m.name)}${expOpt.memo&&m.memo?" : "+flat(m.memo):""}${expOpt.ep&&m.bad&&m.ep?"\n  - 失敗："+flat(m.ep):""}${withUrl&&itemUrl(m.name)?"\n  - 🔗 "+itemUrl(m.name):""}`;
   if(!list.length)md+=`（まだ${expMode==="bad"?"❌ 失敗":"⭐️ あって良かった"}のアイテムがありません）`;
-  else if(expMode==="bad")md+=list.map(m=>line(m,true)).join("\n");
   else{
-    // ★だけ・ぜんぶ：買う時期ごとに見出しを付けて並べる
-    const groups=[["now",WHEN.now],["later",WHEN.later],["","🗂 時期未定"]];
+    // 買う時期ごとに見出しを付けて並べる（見出しは記号なしの文字だけ。取り込むときは文字で時期を見分ける）
+    const groups=[["now",WHEN_TXT.now],["later",WHEN_TXT.later],["","時期未定"]];
     md+=groups.map(([k,title])=>{const g=list.filter(m=>(m.w||"")===k);return g.length?`## ${title}\n${g.map(m=>line(m,false)).join("\n")}`:""}).filter(Boolean).join("\n\n");
   }
   if(withLink.checked)md+=`\n\n新生活グッズリストのアプリで作ったリストです。アプリを開いて「共有」→「取り込む」に貼り付けると、マイリストに追加できます。\n${SHARE_URL}`;
