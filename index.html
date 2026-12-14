@@ -484,11 +484,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.39.2';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.39.3';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.39.3",d:"2026-12-14",c:["「このアプリを友達に勧める」の最初の文章を、短く分かりやすく"]},
  {v:"1.39.2",d:"2026-12-14",c:["ペアのマグカップ・コンパクトなバスタオル・Ankerの電源タップ・ブランケット・コードレス掃除機・電気ケトルのアイコンを、実物に近い絵に変更"]},
  {v:"1.39.1",d:"2026-12-14",c:["共有の「失敗したもの」を「失敗だった」に（マイリストと同じ言い方に）","共有の送る内容のプレビューを、広く読みやすく","「テキストで送る」と「コピーする」を「コピーして送る」にまとめました"]},
  {v:"1.39.0",d:"2026-12-14",c:["マイリストで名前を押すと、一覧のそのアイテムに移動できるように","共有の「時期」を「入居日から／余裕があれば／全て」の順に","「いっしょに送るもの」を「マイメモ／マイ失敗談／商品URL」に（テキストには、いつもアプリのリンクが付きます）"]},
@@ -1218,7 +1219,7 @@ document.getElementById("histBtn").onclick=()=>{renderHist(true);vm.querySelecto
 const recText=document.getElementById("recText"),recReset=document.getElementById("recReset");
 let recDraft=null;
 const defaultRecText=()=>"新生活グッズリスト\n"+
-  "性別・年代・性格・星座から、新生活にぴったりのグッズを選んでくれるアプリです。ふたり暮らしなら1人目・2人目それぞれで選べます。使ってみて本当にあって良かったもの・失敗だったものをマイリストに残して、友だちと送り合えます。ホーム画面に追加すると、アプリのように使えます。入力したデータはこの端末の中だけに保存され、サーバーには送られません。\n"+SHARE_URL;
+  "新生活にぴったりのグッズを選んでくれるアプリです。一人暮らしから2人暮らしまで対応。使ってみて本当にあって良かったもの・失敗だったものをマイリストで整理して、友だちと送り合えます。\nホーム画面に追加すると、アプリのように使えます。入力したデータは端末のブラウザ内だけに保存され、サーバーには送られません。\n"+SHARE_URL;
 const recNow=()=>recDraft===null?defaultRecText():recDraft;
 function renderRec(){recText.value=recNow();recReset.style.display=recDraft!==null&&recDraft!==defaultRecText()?"inline-block":"none"}
 recText.oninput=()=>{recDraft=recText.value;recReset.style.display=recDraft!==defaultRecText()?"inline-block":"none"};
