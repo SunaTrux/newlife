@@ -122,9 +122,10 @@ textarea{min-height:140px;font-family:ui-monospace,Menlo,monospace;font-size:16p
 .del{border:none;background:none;color:#c8bdb2;font-size:18px;padding:0 4px}
 .mine .memo{margin-top:8px;font-size:16px;min-height:auto;font-family:inherit;padding:8px}
 .when{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
-.wbtn{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:3px 9px;font:inherit;font-size:11px}
-.wbtn.on.now{background:#fde4e0;color:#c0473a;border-color:#f3b9b0;font-weight:700}
-.wbtn.on.later{background:#f3eefe;color:#7a5fc0;border-color:#d3c6f1;font-weight:700}
+/* 入居日から／余裕があれば：「あって良かった／失敗だった」と同じ切りかえ（.rate）の見た目 */
+.rate.when{display:flex;width:max-content;gap:0;flex-wrap:nowrap}
+.rate .wbtn.on.now{background:#fde4e0;color:#c0473a;filter:none;opacity:1}
+.rate .wbtn.on.later{background:#f3eefe;color:#7a5fc0;filter:none;opacity:1}
 .from{font-size:11px;color:var(--sky);margin-left:2px}
 .cnt{font-size:12px;color:var(--sub);margin:0 0 8px}
 .empty{text-align:center;color:var(--sub);font-size:13px;padding:24px 8px;line-height:1.8}
@@ -195,8 +196,8 @@ html[data-theme=dark] .rate .star.on{background:rgba(242,182,50,.2);color:#f0cf7
 html[data-theme=dark] .rate .bad.on{background:#3a3d42;color:#d5dbe2}
 html[data-theme=dark] .mine .ep{background:#24211f;border-color:#4a4440}
 html[data-theme=dark] .del{color:#7d7168}
-html[data-theme=dark] .wbtn.on.now{background:rgba(236,110,90,.2);color:#ffab9b;border-color:#7a4238}
-html[data-theme=dark] .wbtn.on.later{background:rgba(160,135,230,.18);color:#c9b8f5;border-color:#56487e}
+html[data-theme=dark] .rate .wbtn.on.now{background:rgba(236,110,90,.2);color:#ffab9b}
+html[data-theme=dark] .rate .wbtn.on.later{background:rgba(160,135,230,.18);color:#c9b8f5}
 html[data-theme=dark] .dm-body{background:#33291f;border-left-color:#a37a3c;color:#e6cfaa}
 html[data-theme=dark] .deme,html[data-theme=dark] .install-guide-note.warn{color:#e3a866}
 html[data-theme=dark] .ok-msg,html[data-theme=dark] .update-msg.ok,html[data-theme=dark] .update-notice .t{color:#9fd8b5}
@@ -209,7 +210,8 @@ html[data-theme=dark] input::placeholder,html[data-theme=dark] textarea::placeho
 /* アプリ定型13：マウスで押せるところが分かる・キーボードで操作できる */
 @media (hover:hover) and (pointer:fine){
   button,a,.chip,summary{cursor:pointer}
-  .chip:hover,.wbtn:hover{border-color:var(--main)}
+  .chip:hover{border-color:var(--main)}
+  .rate button:hover{opacity:1}
   .btn:hover{filter:brightness(1.06)}
   .btn.sub:hover,nav button:not(.on):hover,.gear:hover{filter:brightness(.96)}
   html[data-theme=dark] .btn.sub:hover,html[data-theme=dark] nav button:not(.on):hover,html[data-theme=dark] .gear:hover{filter:brightness(1.15)}
@@ -483,11 +485,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.2';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.40.3';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.40.3",d:"2026-12-14",c:["マイリストの「入居日から／余裕があれば」を、「あって良かった／失敗だった」と同じ切りかえボタンの見た目に"]},
  {v:"1.40.2",d:"2026-12-14",c:["マイリストの「入居日から／余裕があれば」ボタンから絵文字をはずしました"]},
  {v:"1.40.1",d:"2026-12-14",c:["マイリストの絞り込みから「入居日から」をはずしました"]},
  {v:"1.40.0",d:"2026-12-14",c:["絵文字だったアイテムのアイコン44個を、すべて実物に近い絵に変更（食洗機・ドラム式洗濯乾燥機・衣類スチーマー・サーキュレーター・プロジェクターなど）"]},
@@ -993,7 +996,7 @@ function renderMine(){
     <div class="nm">${ITEMS.some(x=>x.n===m.name)?`<button class="nm-link" aria-label="${esc(m.name)}を一覧で見る">${esc(m.name)}<span aria-hidden="true"> ›</span></button>`:esc(m.name)}${m.from?`<span class="from">from ${esc(m.from)}${m.fgood?" ★":""}${m.fbad?" 失敗":""}</span>`:""}</div>
     <button class="del" aria-label="削除">✕</button></div>
     <div class="rate" role="radiogroup" aria-label="使ってみてどうだった？"><button class="star ${m.good?"on":""}" role="radio" aria-checked="${!!m.good}">⭐️ あって良かった</button><button class="bad ${m.bad?"on":""}" role="radio" aria-checked="${!!m.bad}">❌ 失敗だった</button></div>
-    <div class="when" >${Object.keys(WHEN).map(k=>`<button class="wbtn ${m.w===k?"on "+k:""}" data-w="${k}">${WHEN_TXT[k]}</button>`).join("")}</div>
+    <div class="rate when" role="radiogroup" aria-label="いつ必要？">${Object.keys(WHEN).map(k=>`<button class="wbtn ${k} ${m.w===k?"on":""}" role="radio" aria-checked="${m.w===k}" data-w="${k}">${WHEN_TXT[k]}</button>`).join("")}</div>
     <textarea class="memo" rows="1" placeholder="メモ（どこで買った・良かった点など）">${esc(m.memo)}</textarea>
     ${m.bad?`<textarea class="memo ep" rows="2" placeholder="失敗エピソード（何がダメだった？次はどうする？）">${esc(m.ep||"")}</textarea>`:""}</div>`).join("");
 }
