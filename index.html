@@ -374,12 +374,12 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <input type="text" id="myName" placeholder="例）わたし">
     <div class="lbl">送るもの</div>
     <div class="chips" id="expMode">
-      <button class="chip" data-m="all">全て</button>
+      <button class="chip" data-m="all">すべて</button>
       <button class="chip on" data-m="good">⭐️ あって良かった</button>
       <button class="chip" data-m="bad">❌ 失敗だった</button>
     </div>
     <div class="lbl">時期</div>
-    <div class="chips" id="expWhen"><button class="chip" data-w="">全て</button><button class="chip" data-w="now">入居日から</button><button class="chip" data-w="later">余裕があれば</button></div>
+    <div class="chips" id="expWhen"><button class="chip" data-w="">すべて</button><button class="chip" data-w="now">入居日から</button><button class="chip" data-w="later">余裕があれば</button></div>
     <div class="lbl">いっしょに送るもの</div>
     <div class="chips" id="expOpts"><button class="chip" data-o="memo">📝 マイメモ</button><button class="chip" data-o="ep">💬 マイ失敗談</button><button class="chip" data-o="url">🔗 商品URL</button></div>
     <div style="height:8px"></div>
@@ -501,11 +501,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.41.4';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.41.5';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-15';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.41.5",d:"2026-12-15",c:["共有タブの「全て」を「すべて」に（ほかの画面と表記をそろえました）"]},
  {v:"1.41.4",d:"2026-12-15",c:["ワイヤレスイヤホンをふたり暮らし向けに。コードレススティック掃除機の紹介文を、人数に関係なく読める文に"]},
  {v:"1.41.3",d:"2026-12-15",c:["マイリストの名前から一覧に移動したとき、「‹ マイリストに戻る」で元のアイテムの場所にすぐ戻れるように"]},
  {v:"1.41.2",d:"2026-12-15",c:["骨盤サポートチェアのアイコンを、イスの上に乗せるタイプの絵に変更"]},
