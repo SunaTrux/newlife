@@ -484,11 +484,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.39.6';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.39.7';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.39.7",d:"2026-12-14",c:["アイテムのカードのタグからも絵文字をはずしました"]},
  {v:"1.39.6",d:"2026-12-14",c:["星座のボタンは、記号（♈ など）付きに戻しました"]},
  {v:"1.39.5",d:"2026-12-14",c:["おすすめと一覧の条件のボタンから絵文字をはずして、アイテムの絵が目立つように"]},
  {v:"1.39.4",d:"2026-12-14",c:["ホットサンドメーカー・ホットプレート・保存容器セット・スイッチ付き延長コード・室内物干し・間接照明のアイコンを、実物に近い絵に変更"]},
@@ -696,9 +697,10 @@ state.persons.forEach(p=>{p.age=normAge(p.age);if(!Array.isArray(p.persona))p.pe
 const saveQ=()=>store.set("ssg_q2",state);
 const PERSONA_OPTS=Object.entries(PERSONA);
 if(!Array.isArray(state.focus))state.focus=[];
-const CATS={eco:"♻️ エコ",cheap:"💴 安価"};
+const CATS={eco:"エコ",cheap:"安価"};
 const WHEN={now:"🚨 入居日から",later:"✨ 余裕があれば"};
 const WHEN_ICON={now:"🚨",later:"✨"};
+const WHEN_TXT={now:"入居日から",later:"余裕があれば"};   // アイテムのカードのタグ用（絵文字なし。アイテムの絵を目立たせるため）
 const save=()=>store.set("ssg_list",mine);
 // 保存できなかったとき（容量いっぱい・プライベートブラウズなど）は画面に出して、バックアップを勧める
 var saveWarned=false;
@@ -842,7 +844,7 @@ const SVG_ICONS={
  power:`<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path d="M11 9V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V9" fill="none" stroke="#5b5f66" stroke-width="2.4" stroke-linecap="round"/><rect x="3" y="9" width="30" height="23" rx="4" fill="#f2a23a"/><rect x="3" y="9" width="30" height="5" rx="2" fill="#5b5f66"/><rect x="6.5" y="17" width="11" height="8" rx="1.5" fill="#2f3439"/><text x="12" y="23.4" font-size="5.5" font-family="sans-serif" font-weight="700" fill="#7fe3a0" text-anchor="middle">88%</text><circle cx="23" cy="21" r="2.2" fill="#2f3439"/><circle cx="29" cy="21" r="2.2" fill="#2f3439"/><rect x="21" y="26.2" width="3.4" height="2" rx=".6" fill="#2f3439"/><rect x="27.3" y="26.2" width="3.4" height="2" rx=".6" fill="#2f3439"/></svg>`
 };
 const icon=i=>i.startsWith("svg:")?SVG_ICONS[i.slice(4)]:i;
-const itemHtml=it=>`<div class="card item" data-n="${esc(it.n)}"><div class="ic">${icon(it.i)}</div><div class="bd"><div class="nm">${esc(it.n)}</div><div class="ds">${esc(state.people==="2"&&it.d2?it.d2:it.d)}${it.l?` <a class="lnk" href="${it.l.u}" target="_blank" rel="noopener noreferrer">${esc(it.l.t)} ↗</a>`:""}${it.dm?` <button class="deme" aria-expanded="false">デメ<span><svg viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`:""}</div>${it.dm?`<div class="dm-body" hidden>${esc(it.dm)}</div>`:""}<div class="why">${it.ret?`<span class="ret">🌙 ${esc(it.ret)} 引退</span>`:""}<span class="w ${it.w}">${WHEN[it.w]}</span>${it.sp?`<span class="sp">📌 指定</span>`:""}${it.why.map(w=>`<span class="${w.c}">${esc(w.t)}</span>`).join("")}</div></div><button class="add ${inList(it.n)?"done":""}" data-n="${esc(it.n)}">${inList(it.n)?"追加済み":"＋リスト"}</button></div>`;
+const itemHtml=it=>`<div class="card item" data-n="${esc(it.n)}"><div class="ic">${icon(it.i)}</div><div class="bd"><div class="nm">${esc(it.n)}</div><div class="ds">${esc(state.people==="2"&&it.d2?it.d2:it.d)}${it.l?` <a class="lnk" href="${it.l.u}" target="_blank" rel="noopener noreferrer">${esc(it.l.t)} ↗</a>`:""}${it.dm?` <button class="deme" aria-expanded="false">デメ<span><svg viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`:""}</div>${it.dm?`<div class="dm-body" hidden>${esc(it.dm)}</div>`:""}<div class="why">${it.ret?`<span class="ret">${esc(it.ret)} 引退</span>`:""}<span class="w ${it.w}">${WHEN_TXT[it.w]}</span>${it.sp?`<span class="sp">指定</span>`:""}${it.why.map(w=>`<span class="${w.c}">${esc(w.t)}</span>`).join("")}</div></div><button class="add ${inList(it.n)?"done":""}" data-n="${esc(it.n)}">${inList(it.n)?"追加済み":"＋リスト"}</button></div>`;
 const FIRST=12,STEP=10;
 let allList=[],shown=0;
 function showMore(){
