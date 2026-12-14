@@ -344,7 +344,6 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <button class="chip" data-f="good">⭐️ あって良かった</button>
     <button class="chip" data-f="bad">❌ 失敗だった</button>
     <button class="chip" data-f="friend">友だちから</button>
-    <button class="chip" data-f="now">🚨 入居日から</button>
   </div>
   <p class="cnt" id="cnt"></p>
   <div id="mine"></div>
@@ -484,11 +483,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.40.0';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.40.1';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.40.1",d:"2026-12-14",c:["マイリストの絞り込みから「入居日から」をはずしました"]},
  {v:"1.40.0",d:"2026-12-14",c:["絵文字だったアイテムのアイコン44個を、すべて実物に近い絵に変更（食洗機・ドラム式洗濯乾燥機・衣類スチーマー・サーキュレーター・プロジェクターなど）"]},
  {v:"1.39.7",d:"2026-12-14",c:["アイテムのカードのタグからも絵文字をはずしました"]},
  {v:"1.39.6",d:"2026-12-14",c:["星座のボタンは、記号（♈ など）付きに戻しました"]},
@@ -975,7 +975,7 @@ document.getElementById("filter").addEventListener("click",e=>{
 // マイリストのアイコン：おすすめにあるアイテムはその絵、自分や友だちが足したものは ✏️
 const mineIcon=n=>{const it=ITEMS.find(x=>x.n===n);return it?icon(it.i):"✏️"};
 function renderMine(){
-  const list=mine.filter(m=>filter==="all"||(filter==="good"&&m.good)||(filter==="bad"&&(m.bad||m.fbad))||(filter==="friend"&&m.from)||(filter==="now"&&m.w==="now"));
+  const list=mine.filter(m=>filter==="all"||(filter==="good"&&m.good)||(filter==="bad"&&(m.bad||m.fbad))||(filter==="friend"&&m.from));
   const goods=mine.filter(m=>m.good).length,bads=mine.filter(m=>m.bad).length;
   document.getElementById("cnt").textContent=mine.length?`${mine.length}アイテム（⭐️ あって良かった ${goods}・❌ 失敗 ${bads}）`:"";
   const el=document.getElementById("mine");
