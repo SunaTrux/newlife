@@ -484,11 +484,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.39.5';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.39.6';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.39.6",d:"2026-12-14",c:["星座のボタンは、記号（♈ など）付きに戻しました"]},
  {v:"1.39.5",d:"2026-12-14",c:["おすすめと一覧の条件のボタンから絵文字をはずして、アイテムの絵が目立つように"]},
  {v:"1.39.4",d:"2026-12-14",c:["ホットサンドメーカー・ホットプレート・保存容器セット・スイッチ付き延長コード・室内物干し・間接照明のアイコンを、実物に近い絵に変更"]},
  {v:"1.39.3",d:"2026-12-14",c:["「このアプリを友達に勧める」の最初の文章を、短く分かりやすく"]},
@@ -740,7 +741,7 @@ function renderPersons(){
     ${n===2?`<h3>${i+1}人目</h3>`:""}
     <div class="lbl">性別</div>${chipRow("gender",GENDERS,p.gender)}
     <div class="lbl">年代</div>${chipRow("age",AGES,p.age)}
-    <div class="lbl">星座</div>${chipRow("zodiac",ZODIAC.map(z=>[z[0],z[1].replace(/^\S+\s/,"")]),p.zodiac)}
+    <div class="lbl">星座</div>${chipRow("zodiac",ZODIAC.map(z=>[z[0],z[1]]),p.zodiac)}
     <div class="lbl">性格（いくつでも）</div><div class="chips" data-k="persona">${PERSONA_OPTS.map(o=>`<button class="chip ${p.persona.includes(o[0])?"on":""}" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>
   </div>`).join("");
 }
