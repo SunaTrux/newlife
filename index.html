@@ -101,6 +101,12 @@ textarea{min-height:140px;font-family:ui-monospace,Menlo,monospace;font-size:16p
 .mine .mic{font-size:22px;line-height:1;width:28px;text-align:center;flex:none}
 .mine .mic svg{display:block;width:26px;height:26px;margin:0 auto}
 .mine .nm{flex:1;font-weight:700;font-size:15px;word-break:break-all}
+.nm-link{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline dotted;text-decoration-color:var(--sub);text-underline-offset:3px}
+.nm-link span{color:var(--sub)}
+.nm-link:hover{text-decoration-color:currentColor}
+.nm-link:focus-visible{outline:2px solid var(--main);outline-offset:2px;border-radius:4px}
+.item.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,30%{box-shadow:0 0 0 3px var(--main)}100%{box-shadow:0 0 0 3px transparent}}
 /* ⭐️と❌はどちらか一方（もう一度押すと外れる） */
 .rate{display:inline-flex;margin-top:8px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .rate button{border:none;background:none;font:inherit;font-size:12.5px;font-weight:700;color:#b3a89c;padding:6px 12px;filter:grayscale(1);opacity:.75}
@@ -354,9 +360,9 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
       <button class="chip" data-m="all">全マイリスト</button>
     </div>
     <div class="lbl">時期</div>
-    <div class="chips" id="expWhen"><button class="chip" data-w="">両方</button><button class="chip" data-w="now">🚨 入居日から</button><button class="chip" data-w="later">✨ 余裕があれば</button></div>
-    <div class="lbl">いっしょに送るもの（押すとオン・オフ）</div>
-    <div class="chips" id="expOpts"><button class="chip" data-o="memo">📝 メモ</button><button class="chip" data-o="ep">💬 失敗談</button><button class="chip" data-o="url">🔗 商品URL</button><button class="chip" data-o="app">📱 アプリのリンク</button></div>
+    <div class="chips" id="expWhen"><button class="chip" data-w="now">🚨 入居日から</button><button class="chip" data-w="later">✨ 余裕があれば</button><button class="chip" data-w="">全て</button></div>
+    <div class="lbl">いっしょに送るもの</div>
+    <div class="chips" id="expOpts"><button class="chip" data-o="memo">📝 マイメモ</button><button class="chip" data-o="ep">💬 マイ失敗談</button><button class="chip" data-o="url">🔗 商品URL</button></div>
     <div style="height:8px"></div>
     <textarea id="exp" readonly></textarea>
     <p class="hint" style="margin:6px 0 0">👀 この内容が、そのまま相手に見えます。メモに人に見せたくないことが書いてあれば、送る前に確かめてね。</p>
@@ -473,11 +479,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.38.3';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.39.0';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-14';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.39.0",d:"2026-12-14",c:["マイリストで名前を押すと、一覧のそのアイテムに移動できるように","共有の「時期」を「入居日から／余裕があれば／全て」の順に","「いっしょに送るもの」を「マイメモ／マイ失敗談／商品URL」に（テキストには、いつもアプリのリンクが付きます）"]},
  {v:"1.38.3",d:"2026-12-14",c:["共有の「送るもの」の名前を「⭐️ あって良かった」「全マイリスト」に変更"]},
  {v:"1.38.2",d:"2026-12-14",c:["コジット ダンボールストッカーのアイコンを、実物に近い絵に変更"]},
  {v:"1.38.1",d:"2026-12-10",c:["おすすめタブの説明文を変更（おすすめのアイテムが入れ替わったときは、そのことをお知らせ）"]},
@@ -812,7 +819,7 @@ const SVG_ICONS={
  power:`<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path d="M11 9V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V9" fill="none" stroke="#5b5f66" stroke-width="2.4" stroke-linecap="round"/><rect x="3" y="9" width="30" height="23" rx="4" fill="#f2a23a"/><rect x="3" y="9" width="30" height="5" rx="2" fill="#5b5f66"/><rect x="6.5" y="17" width="11" height="8" rx="1.5" fill="#2f3439"/><text x="12" y="23.4" font-size="5.5" font-family="sans-serif" font-weight="700" fill="#7fe3a0" text-anchor="middle">88%</text><circle cx="23" cy="21" r="2.2" fill="#2f3439"/><circle cx="29" cy="21" r="2.2" fill="#2f3439"/><rect x="21" y="26.2" width="3.4" height="2" rx=".6" fill="#2f3439"/><rect x="27.3" y="26.2" width="3.4" height="2" rx=".6" fill="#2f3439"/></svg>`
 };
 const icon=i=>i.startsWith("svg:")?SVG_ICONS[i.slice(4)]:i;
-const itemHtml=it=>`<div class="card item"><div class="ic">${icon(it.i)}</div><div class="bd"><div class="nm">${esc(it.n)}</div><div class="ds">${esc(state.people==="2"&&it.d2?it.d2:it.d)}${it.l?` <a class="lnk" href="${it.l.u}" target="_blank" rel="noopener noreferrer">${esc(it.l.t)} ↗</a>`:""}${it.dm?` <button class="deme" aria-expanded="false">デメ<span><svg viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`:""}</div>${it.dm?`<div class="dm-body" hidden>${esc(it.dm)}</div>`:""}<div class="why">${it.ret?`<span class="ret">🌙 ${esc(it.ret)} 引退</span>`:""}<span class="w ${it.w}">${WHEN[it.w]}</span>${it.sp?`<span class="sp">📌 指定</span>`:""}${it.why.map(w=>`<span class="${w.c}">${esc(w.t)}</span>`).join("")}</div></div><button class="add ${inList(it.n)?"done":""}" data-n="${esc(it.n)}">${inList(it.n)?"追加済み":"＋リスト"}</button></div>`;
+const itemHtml=it=>`<div class="card item" data-n="${esc(it.n)}"><div class="ic">${icon(it.i)}</div><div class="bd"><div class="nm">${esc(it.n)}</div><div class="ds">${esc(state.people==="2"&&it.d2?it.d2:it.d)}${it.l?` <a class="lnk" href="${it.l.u}" target="_blank" rel="noopener noreferrer">${esc(it.l.t)} ↗</a>`:""}${it.dm?` <button class="deme" aria-expanded="false">デメ<span><svg viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`:""}</div>${it.dm?`<div class="dm-body" hidden>${esc(it.dm)}</div>`:""}<div class="why">${it.ret?`<span class="ret">🌙 ${esc(it.ret)} 引退</span>`:""}<span class="w ${it.w}">${WHEN[it.w]}</span>${it.sp?`<span class="sp">📌 指定</span>`:""}${it.why.map(w=>`<span class="${w.c}">${esc(w.t)}</span>`).join("")}</div></div><button class="add ${inList(it.n)?"done":""}" data-n="${esc(it.n)}">${inList(it.n)?"追加済み":"＋リスト"}</button></div>`;
 const FIRST=12,STEP=10;
 let allList=[],shown=0;
 function showMore(){
@@ -857,6 +864,16 @@ function renderAll(){
   document.getElementById("allItems").innerHTML=list.length?list.map(itemHtml).join(""):`<div class="empty">見つかりませんでした</div>`;
 }
 document.getElementById("q").addEventListener("input",renderAll);
+// マイリストの名前を押したとき：一覧の絞り込みを外して、そのアイテムまで動かし、少し光らせる
+function showInAll(name){
+  const it=ITEMS.find(x=>x.n===name);if(!it)return;
+  allF=it.ret?"ret":"";whenF="";document.getElementById("q").value="";
+  document.querySelectorAll("#allFilter .chip").forEach(x=>x.classList.toggle("on",x.dataset.v===allF));
+  document.querySelectorAll("#whenFilter .chip").forEach(x=>x.classList.toggle("on",x.dataset.v===""));
+  goTab("all");
+  const el=[...document.querySelectorAll("#allItems .item")].find(x=>x.dataset.n===name);if(!el)return;
+  el.scrollIntoView({block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+}
 document.getElementById("allFilter").addEventListener("click",e=>{
   const c=e.target.closest(".chip");if(!c)return;allF=c.dataset.v;
   document.querySelectorAll("#allFilter .chip").forEach(x=>x.classList.toggle("on",x===c));renderAll();
@@ -902,7 +919,7 @@ function renderMine(){
   el.innerHTML=list.map(m=>`<div class="card mine" data-id="${m.id}">
     <div class="top">
     <div class="mic">${mineIcon(m.name)}</div>
-    <div class="nm">${esc(m.name)}${m.from?`<span class="from">from ${esc(m.from)}${m.fgood?" ★":""}${m.fbad?" 失敗":""}</span>`:""}</div>
+    <div class="nm">${ITEMS.some(x=>x.n===m.name)?`<button class="nm-link" aria-label="${esc(m.name)}を一覧で見る">${esc(m.name)}<span aria-hidden="true"> ›</span></button>`:esc(m.name)}${m.from?`<span class="from">from ${esc(m.from)}${m.fgood?" ★":""}${m.fbad?" 失敗":""}</span>`:""}</div>
     <button class="del" aria-label="削除">✕</button></div>
     <div class="rate" role="radiogroup" aria-label="使ってみてどうだった？"><button class="star ${m.good?"on":""}" role="radio" aria-checked="${!!m.good}">⭐️ あって良かった</button><button class="bad ${m.bad?"on":""}" role="radio" aria-checked="${!!m.bad}">❌ 失敗だった</button></div>
     <div class="when" >${Object.keys(WHEN).map(k=>`<button class="wbtn ${m.w===k?"on "+k:""}" data-w="${k}">${WHEN[k]}</button>`).join("")}</div>
@@ -916,6 +933,7 @@ document.getElementById("mineNext").addEventListener("click",e=>{
 });
 document.getElementById("mine").addEventListener("click",e=>{
   const card=e.target.closest(".mine");if(!card)return;const m=mine.find(x=>x.id===card.dataset.id);
+  if(e.target.closest(".nm-link")){showInAll(m.name);return}
   if(e.target.closest(".star")){m.good=!m.good;if(m.good)m.bad=false;save();keepScroll(renderMine)}
   // 失敗エピソード欄は出すだけ（自動で入力状態にすると、キーボードが開いて画面が動いてしまうため）
   if(e.target.closest(".bad")){m.bad=!m.bad;if(m.bad)m.good=false;save();keepScroll(renderMine)}
@@ -963,7 +981,7 @@ function renderExport(){
   document.getElementById("exp").value=md+"\n";
 }
 // 付けるもの：時期・メモ・失敗談・商品URL・このアプリのリンク（チップで切り替え。最初はすべてオン）
-const withLink={checked:store.get("ssg_withlink",true)};
+const withLink={checked:true};   // 「アプリのリンク」の切りかえはなくした。テキストには常にアプリのURLを付ける
 let withUrl=store.get("ssg_withurl",true);
 const expOpt=Object.assign({memo:true,ep:true},(o=>o&&typeof o==="object"?{memo:o.memo!==false,ep:o.ep!==false}:{})(store.get("ssg_expopts",null)));
 // 時期：両方／入居日からだけ／余裕があればだけ
@@ -1324,7 +1342,6 @@ function applyData(dt){
     focus:ok&&Array.isArray(q.focus)?q.focus.filter(x=>x==="eco"||x==="cheap"):[],power:ok&&["on","off"].includes(q.power)?q.power:""};
   saveQ();
   store.set("ssg_name",str(dt.name,40));myName.value=store.get("ssg_name","");
-  withLink.checked=typeof dt.withLink==="boolean"?dt.withLink:true;store.set("ssg_withlink",withLink.checked);
   withUrl=typeof dt.withUrl==="boolean"?dt.withUrl:true;store.set("ssg_withurl",withUrl);
   const eo=dt.expOpt&&typeof dt.expOpt==="object"?dt.expOpt:{};expOpt.memo=eo.memo!==false;expOpt.ep=eo.ep!==false;store.set("ssg_expopts",expOpt);
   expWhen=dt.expWhen==="now"||dt.expWhen==="later"?dt.expWhen:"";store.set("ssg_expwhen",expWhen);
