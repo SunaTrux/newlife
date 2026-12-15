@@ -546,11 +546,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.42.9';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.42.10';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-16';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.42.10",d:"2026-12-16",c:["シェアレンタル自転車を「家電」の絞り込みから外しました（サービスのため）"]},
  {v:"1.42.9",d:"2026-12-16",c:["TimeTree・共有家計簿アプリは「家電」「電気なし」の絞り込みに出ないように（アプリのため）。ホットサンドメーカーは直火タイプとして「電気なし」に"]},
  {v:"1.42.8",d:"2026-12-16",c:["レンチン炊飯器の紹介文を変更"]},
  {v:"1.42.7",d:"2026-12-16",c:["「アイテム」と「グッズ」の表記を「グッズ」にそろえました。「グッズの追加」に、追加したグッズはマイリストと共有タブにだけ出ることを書き足しました"]},
@@ -737,7 +738,7 @@ const ITEMS=[
  {n:"水回りの防水テープ",dm:"はがすときに跡が残ることがある。テープの下にカビが出たら貼り替えが必要。",w:"now",i:"svg:tape",d:"洗面所・キッチン・お風呂のすき間に、入居時に貼っておくとカビ防止に。賃貸でも安心。",p:[1,2],t:["clean","picky","thrift"],e:["earth","water"],a:[20,30,40,50,60],c:["cheap"]},
  {n:"換気扇の埃フィルター",dm:"サイズが合わないことがある。定期的な交換が必要。",w:"now",i:"svg:fanfilter",d:"お風呂やキッチンの換気扇に貼っておくと、ホコリや油汚れを受け止めて掃除の手間が減る。",p:[1,2],t:["clean","lazy"],e:["earth","air"],a:[20,30,40,50,60],c:["cheap"]},
  {n:"レンチン炊飯器",dm:"一度に炊けるのは1合くらい。吹きこぼれに注意。陶器なので割れることも。",w:"later",i:"svg:mugrice",d:"お米と水を入れてレンジで2回チン。製品によっては炊飯器より美味しいと言われるものも。炊飯器より場所を取らないのが魅力。100均系から探してみて。",p:[1,2],t:["lazy","cook","thrift"],e:["fire","earth"],a:[20,30,40,50,60],c:["cheap"]},
- {n:"シェアレンタル自転車",dm:"近くにステーションがないと使えない。乗るたびに料金がかかる。混む時間は空きがないことも。",el:1,w:"later",i:"svg:sharebike",d:"近所のシェアサイクルを契約。電動アシストに慣れると、車や電車以外の足になるよ。",p:[1,2],t:["active","thrift"],e:["fire","air"],a:[20,30,40,50,60],c:["eco"]},
+ {n:"シェアレンタル自転車",dm:"近くにステーションがないと使えない。乗るたびに料金がかかる。混む時間は空きがないことも。",app:1,w:"later",i:"svg:sharebike",d:"近所のシェアサイクルを契約。電動アシストに慣れると、車や電車以外の足になるよ。",p:[1,2],t:["active","thrift"],e:["fire","air"],a:[20,30,40,50,60],c:["eco"]},
  {n:"折りたためる洗濯かご",dm:"濡れたものを入れるとへたりやすい。固いかごより安定しない。",w:"now",i:"svg:foldbasket",d:"使わない時はたためる。狭い脱衣所でも場所をとらない。",p:[1,2],t:["clean","thrift"],e:["earth","water"],a:[20,30,40,50,60],c:["cheap"]},
  {n:"加湿器",dm:"こまめに水を足して洗わないとカビやにおいが出る。置き場所によっては窓や壁が結露する。",el:1,w:"later",i:"svg:humidifier",d:"冬の朝ののどのイガイガが減る。肌も髪もちょっとしっとり。寝室に1台あると全然ちがう。",p:[1,2],t:["clean","relax","indoor"],e:["water","earth"],a:[20,30,40,50,60]},
  {n:"フローリングワイパー",dm:"シートを買い続けるのでお金がかかる。大きなゴミや、ラグ・カーペットには向かない。",w:"now",i:"svg:wiper",d:"思い立ったら1分でサッと床そうじ。掃除機を出すほどでもないホコリや髪の毛にちょうどいい。",p:[1,2],t:["lazy","clean","thrift"],e:["earth","air"],a:[20,30,40,50,60],c:["cheap"]},
@@ -1028,12 +1029,12 @@ function renderAll(){
     if(allF==="ret")return !!it.ret&&(!q||[it.n,it.d,it.dm||""].join(" ").toLowerCase().includes(q));
     if(it.ret)return false;
     if(allF==="eco"||allF==="cheap"){if(!(it.c||[]).includes(allF))return false}
-    else if(allF==="on"||allF==="off"){if(it.app||(allF==="on"?!it.el:it.el))return false}   // アプリ（app:1）は家電にも電気なしにも入れない
+    else if(allF==="on"||allF==="off"){if(it.app||(allF==="on"?!it.el:it.el))return false}   // アプリ・サービス（app:1）は家電にも電気なしにも入れない
     else if(allF==="sp"){if(!it.sp)return false}
     else if(allF){if(!(it.p.length===1&&it.p[0]===+allF))return false}   // ひとり向け／ふたり向け：その人数だけのグッズにしぼる（どちらにも合うものは出さない）
     if(whenF&&it.w!==whenF)return false;
     if(!q)return true;
-    const hay=[it.n,it.d,it.d2||"",...it.t.map(t=>PERSONA[t]),...(it.c||[]).map(c=>CATS[c]),WHEN[it.w],it.app?"アプリ":it.el?"家電 電気":"電気なし",it.sp?"指定":""].join(" ").toLowerCase();
+    const hay=[it.n,it.d,it.d2||"",...it.t.map(t=>PERSONA[t]),...(it.c||[]).map(c=>CATS[c]),WHEN[it.w],it.app?"アプリ サービス":it.el?"家電 電気":"電気なし",it.sp?"指定":""].join(" ").toLowerCase();
     return q.split(/\s+/).every(w=>hay.includes(w));
   }).map(it=>({...it,why:[...(it.c||[]).map(c=>({c:"k",t:CATS[c]})),...(it.p.length===1?[{c:"p",t:it.p[0]===2?"ふたり暮らし向け":"ひとり暮らし向け"}]:[])]}));
   const activeN=ITEMS.filter(it=>!it.ret).length,retN=ITEMS.length-activeN;
