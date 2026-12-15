@@ -545,11 +545,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.42.2';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.42.3';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-16';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.42.3",d:"2026-12-16",c:["プロジェクターの紹介文を、人数に関係なく読める文に"]},
  {v:"1.42.2",d:"2026-12-16",c:["よくある質問に「グッズの選定基準は？」を追加"]},
  {v:"1.42.1",d:"2026-12-16",c:["ヘルプに「何をするアプリ？」「こんな時は？」を追加"]},
  {v:"1.42.0",d:"2026-12-16",c:["右上のボタンをメニューに変更。押すと「設定」「ヘルプ」を選べます（よくある質問とレビューはヘルプに）"]},
@@ -691,7 +692,7 @@ const ITEMS=[
  {n:"アロマディフューザー",dm:"水の入れ替えとお手入れが必要。香りが苦手な人やペットがいると気をつかう。",el:1,w:"later",i:"svg:diffuser",d:"好きな香りで帰宅が楽しみに。",p:[1,2],t:["relax","picky"],e:["water"],a:[20,30,40,50,60],g:"f"},
  {n:"観葉植物（ポトス）",dm:"水やりを忘れると枯れる。虫がつくこともある。",w:"later",i:"svg:pothos",d:"丈夫で育てやすい。部屋に緑があるだけで気分が上がる。",p:[1,2],t:["relax","picky"],e:["earth","water"],a:[20,30,40,50,60],c:["cheap"]},
  {n:"ヨガマット",dm:"出しっぱなしだとじゃま、しまうと使わなくなりがち。",w:"later",i:"svg:yogamat",d:"家でストレッチや筋トレ。運動不足の解消に。",p:[1,2],t:["active","relax"],e:["fire","water"],a:[20,30,40,50,60],c:["cheap"]},
- {n:"プロジェクター",dm:"部屋を暗くしないと見えにくい。映せる白い壁やスクリーンが必要。",el:1,w:"later",i:"svg:projector",d:"白い壁が映画館に。休日はひとり映画館で贅沢な時間を。",d2:"白い壁が映画館に。ふたりの映画ナイトにも。",p:[1,2],t:["indoor","picky"],e:["air","water"],a:[20,30]},
+ {n:"プロジェクター",dm:"部屋を暗くしないと見えにくい。映せる白い壁やスクリーンが必要。",el:1,w:"later",i:"svg:projector",d:"白い壁が映画館に。休日は部屋を暗くして、大画面で映画やライブを楽しむ贅沢な時間を。",p:[1,2],t:["indoor","picky"],e:["air","water"],a:[20,30]},
  {n:"ワイヤレスイヤホン",dm:"充電を忘れると使えない。小さくてなくしやすい。",el:1,w:"later",i:"svg:earbuds",d:"家事しながら音楽やラジオ。ふたり暮らしでも、相手に気をつかわず好きな音を楽しめる。",p:[2],t:["active","indoor"],e:["air","fire"],a:[20,30]},
  {n:"大風量ドライヤー",dm:"本体が重め。音が大きい。価格が高い機種も多い。",el:1,w:"later",i:"svg:dryer",d:"乾かす時間が短くなるだけで毎晩がラクに。",p:[1,2],t:["lazy","picky"],e:["fire"],a:[20,30,40],g:"f"},
  {n:"メイク用ライト付きミラー",dm:"電池や充電が必要。場所を取る。",el:1,w:"later",i:"svg:mirror",d:"自然光に近い明るさで朝の支度がスムーズ。",p:[1,2],t:["picky"],e:["air","water"],a:[20,30,40],g:"f"},
