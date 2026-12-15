@@ -504,6 +504,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
   </div>
   <div class="card" data-pane="help">
     <div class="lbl">よくある質問</div>
+    <details class="qa"><summary>グッズの選定基準は？</summary><p>作者の体験をベースに、ベータ版でのリクエストを反映させました。リクエストはすべて試してはいませんが、吟味のうえ、採用させていただいています。</p></details>
     <details class="qa"><summary>別の端末（スマホ・パソコン）にデータを移したい</summary><p>今の端末で 設定 →「バックアップ」でファイルを保存して、移したい端末にそのファイルを送り、そちらで「復元する」を押してください。同じスマホでも、ブラウザとホーム画面のアプリは別のデータなので、同じ手順で移せます。</p></details>
     <details class="qa"><summary>間違えて全データを初期化してしまった</summary><p>設定 →「データ（バックアップ・復元）」に出る「↩ 初期化前に戻す」を押すと、初期化の直前に戻せます。戻せるのは直前の1回だけです。</p></details>
     <details class="qa"><summary>友だちのリストを取り込んだら、思っていたのと違った</summary><p>設定 →「データ（バックアップ・復元）」の「↩ 取り込み前に戻す」で、取り込む前に戻せます。</p></details>
@@ -544,11 +545,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.42.1';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.42.2';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-16';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.42.2",d:"2026-12-16",c:["よくある質問に「グッズの選定基準は？」を追加"]},
  {v:"1.42.1",d:"2026-12-16",c:["ヘルプに「何をするアプリ？」「こんな時は？」を追加"]},
  {v:"1.42.0",d:"2026-12-16",c:["右上のボタンをメニューに変更。押すと「設定」「ヘルプ」を選べます（よくある質問とレビューはヘルプに）"]},
  {v:"1.41.7",d:"2026-12-15",c:["共有タブの見出しを「✉️ このアプリを友だちにおすすめする」に"]},
