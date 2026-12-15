@@ -54,6 +54,16 @@ header .ttl h1{flex:1}
 .menu-wrap{position:relative;flex:none}
 .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;display:flex;flex-direction:column}
 .menu[hidden]{display:none}
+/* ヘルプ */
+.help-lead{margin:0 0 10px;font-size:14px;line-height:1.75}
+.help-tabs{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
+.help-tabs li{display:grid;grid-template-columns:5.2em 1fr;gap:6px;font-size:13.5px;line-height:1.65;color:var(--sub)}
+.help-tabs b{color:var(--main)}
+.help-when{margin:0}
+.help-when dt{font-size:13.5px;font-weight:700;margin-top:10px}
+.help-when dt:first-child{margin-top:0}
+.help-when dt::before{content:"▶ ";color:var(--main);font-size:10px}
+.help-when dd{margin:3px 0 0 14px;font-size:13px;line-height:1.65;color:var(--sub)}
 .full-body>.card.pane-off{display:none!important}
 .menu button{all:unset;cursor:pointer;padding:12px 14px;border-radius:10px;font-size:15px;font-weight:700;color:var(--ink)}
 .menu button:hover,.menu button:focus-visible{background:var(--soft)}
@@ -467,6 +477,31 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
     <button class="btn danger-btn" id="initBtn">全データを初期化</button>
     <div id="initConfirm"></div>
   </details>
+  <div class="card help" data-pane="help">
+    <div class="lbl">何をするアプリ？</div>
+    <p class="help-lead">新生活で「本当にあって良かった！」と思えるグッズを見つけて、自分だけのリストに育てて、友だちと送り合うアプリです。</p>
+    <ul class="help-tabs">
+      <li><b>おすすめ</b>人数・性別・年代・性格・星座を選ぶと、あなたにぴったりのグッズが出てきます。</li>
+      <li><b>一覧</b>全部のグッズを、名前で探したり条件でしぼったりできます。</li>
+      <li><b>マイリスト</b>気になるものを集めて、使ってみたら ⭐️ か ❌、メモも残して育てます。</li>
+      <li><b>共有</b>マイリストを友だちに送ったり、友だちのリストをもらったりできます。</li>
+    </ul>
+    <p class="hint" style="margin-bottom:0">データはこのスマホの中だけに保存されます。登録もログインもいりません。</p>
+  </div>
+  <div class="card help" data-pane="help">
+    <div class="lbl">こんな時は？</div>
+    <dl class="help-when">
+      <dt>何を買えばいいか分からない</dt><dd>「おすすめ」で自分に当てはまるものを選んでみて。</dd>
+      <dt>気になるグッズを見つけた</dt><dd>「＋リスト」でマイリストへ。あとでゆっくり考えよう。</dd>
+      <dt>使ってみた感想を残したい</dt><dd>マイリストで ⭐️（あって良かった）か ❌（失敗だった）を押して、メモや失敗談を書こう。</dd>
+      <dt>載っていないグッズを入れたい</dt><dd>マイリストの「アイテムを追加」から、自分で書き足せます。</dd>
+      <dt>友だちにリストを教えたい</dt><dd>「共有」→「🔗 リンクで送る」。LINE などでそのまま送れます。</dd>
+      <dt>友だちからリストが届いた</dt><dd>リンクを開くだけ。テキストで届いたら「共有」→「友だちのリストを取り込む」に貼り付けて。</dd>
+      <dt>このアプリ自体を教えたい</dt><dd>「共有」のいちばん下の「このアプリを友だちにおすすめする」から。</dd>
+      <dt>スマホを買いかえる</dt><dd>メニュー →「設定」→「バックアップ」で保存して、新しいスマホで「復元する」。</dd>
+      <dt>「これも載せてほしい！」</dt><dd>下の「作者へレビューを送る」から気軽にどうぞ。</dd>
+    </dl>
+  </div>
   <div class="card" data-pane="help">
     <div class="lbl">よくある質問</div>
     <details class="qa"><summary>別の端末（スマホ・パソコン）にデータを移したい</summary><p>今の端末で 設定 →「バックアップ」でファイルを保存して、移したい端末にそのファイルを送り、そちらで「復元する」を押してください。同じスマホでも、ブラウザとホーム画面のアプリは別のデータなので、同じ手順で移せます。</p></details>
@@ -509,11 +544,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.42.0';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.42.1';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-16';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.42.1",d:"2026-12-16",c:["ヘルプに「何をするアプリ？」「こんな時は？」を追加"]},
  {v:"1.42.0",d:"2026-12-16",c:["右上のボタンをメニューに変更。押すと「設定」「ヘルプ」を選べます（よくある質問とレビューはヘルプに）"]},
  {v:"1.41.7",d:"2026-12-15",c:["共有タブの見出しを「✉️ このアプリを友だちにおすすめする」に"]},
  {v:"1.41.6",d:"2026-12-15",c:["「一人暮らし」「2人暮らし」の表記を「ひとり暮らし」「ふたり暮らし」にそろえました"]},
