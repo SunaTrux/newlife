@@ -545,11 +545,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.42.4';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.42.5';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-16';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.42.5",d:"2026-12-16",c:["一覧の「ひとり向け」「ふたり向け」で、その人数向けのグッズだけにしぼられるように"]},
  {v:"1.42.4",d:"2026-12-16",c:["アレクサ＋Fire TV Stick＋プロジェクターの紹介文を、人数に関係なく読める文に"]},
  {v:"1.42.3",d:"2026-12-16",c:["プロジェクターの紹介文を、人数に関係なく読める文に"]},
  {v:"1.42.2",d:"2026-12-16",c:["よくある質問に「グッズの選定基準は？」を追加"]},
@@ -1024,7 +1025,7 @@ function renderAll(){
     if(allF==="eco"||allF==="cheap"){if(!(it.c||[]).includes(allF))return false}
     else if(allF==="on"||allF==="off"){if(allF==="on"?!it.el:it.el)return false}
     else if(allF==="sp"){if(!it.sp)return false}
-    else if(allF){if(!it.p.includes(+allF))return false}
+    else if(allF){if(!(it.p.length===1&&it.p[0]===+allF))return false}   // ひとり向け／ふたり向け：その人数だけのグッズにしぼる（どちらにも合うものは出さない）
     if(whenF&&it.w!==whenF)return false;
     if(!q)return true;
     const hay=[it.n,it.d,it.d2||"",...it.t.map(t=>PERSONA[t]),...(it.c||[]).map(c=>CATS[c]),WHEN[it.w],it.el?"家電 電気":"電気なし",it.sp?"指定":""].join(" ").toLowerCase();
