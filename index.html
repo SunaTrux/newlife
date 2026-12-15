@@ -345,11 +345,11 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
   <div id="result"></div>
 </section>
 
-<!-- アイテム一覧 -->
+<!-- グッズ一覧 -->
 <section id="all">
   <p class="tab-hint">グッズを絞り込んで探してみよう。気になるものはマイリストへ追加しよう。</p>
   <div class="card" style="padding:10px">
-    <div class="search"><span class="search-ic" aria-hidden="true">🔍</span><input type="search" id="q" placeholder="アイテムを検索（例：レンジ、防災、エコ）" aria-label="アイテムを検索"></div>
+    <div class="search"><span class="search-ic" aria-hidden="true">🔍</span><input type="search" id="q" placeholder="グッズを検索（例：レンジ、防災、エコ）" aria-label="グッズを検索"></div>
     <div class="chips" id="allFilter" style="margin-top:8px">
       <button class="chip on" data-v="">すべて</button><button class="chip" data-v="eco">エコ</button><button class="chip" data-v="cheap">安価</button><button class="chip" data-v="2">ふたり向け</button><button class="chip" data-v="on">家電</button><button class="chip" data-v="off">電気なし</button><button class="chip" data-v="sp">指定</button><button class="chip" data-v="ret">引退したもの</button>
     </div>
@@ -363,14 +363,15 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
 
 <!-- マイリスト -->
 <section id="list">
-  <p class="tab-hint">オリジナルアイテムを追加したり、マイリストの作り込みができるよ。</p>
+  <p class="tab-hint">オリジナルグッズを追加したり、マイリストの作り込みができるよ。</p>
   <div class="card">
-    <h2>アイテムを追加</h2>
+    <h2>グッズの追加</h2>
+    <p class="hint" style="margin-top:-4px">追加したグッズは、マイリストと共有タブにのみ表示されます。</p>
     <input type="text" id="newName" placeholder="例）ロボット掃除機">
     <input type="text" id="newMemo" placeholder="メモ（任意）例）床がいつもきれい" style="margin-top:8px">
     <button class="btn" id="addBtn">追加する</button>
   </div>
-  <h2 class="area-h">アイテムを整理</h2>
+  <h2 class="area-h">グッズを整理</h2>
   <p class="hint" style="margin:0 2px 10px">実際に使ってみて、本当にあって良かったものは⭐️、失敗は❌。メモを追加したりして究極のマイリストに育てよう。</p>
   <div class="chips" id="filter" style="margin-bottom:10px">
     <button class="chip on" data-f="all">すべて</button>
@@ -494,7 +495,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
       <dt>何を買えばいいか分からない</dt><dd>「おすすめ」で自分に当てはまるものを選んでみて。</dd>
       <dt>気になるグッズを見つけた</dt><dd>「＋リスト」でマイリストへ。あとでゆっくり考えよう。</dd>
       <dt>使ってみた感想を残したい</dt><dd>マイリストで ⭐️（あって良かった）か ❌（失敗だった）を押して、メモや失敗談を書こう。</dd>
-      <dt>載っていないグッズを入れたい</dt><dd>マイリストの「アイテムを追加」から、自分で書き足せます。</dd>
+      <dt>載っていないグッズを入れたい</dt><dd>マイリストの「グッズの追加」から、自分で書き足せます。</dd>
       <dt>友だちにリストを教えたい</dt><dd>「共有」→「🔗 リンクで送る」。LINE などでそのまま送れます。</dd>
       <dt>友だちからリストが届いた</dt><dd>リンクを開くだけ。テキストで届いたら「共有」→「友だちのリストを取り込む」に貼り付けて。</dd>
       <dt>このアプリ自体を教えたい</dt><dd>「共有」のいちばん下の「このアプリを友だちにおすすめする」から。</dd>
@@ -545,11 +546,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.42.6';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.42.7';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-16';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.42.7",d:"2026-12-16",c:["「アイテム」と「グッズ」の表記を「グッズ」にそろえました。「グッズの追加」に、追加したグッズはマイリストと共有タブにだけ出ることを書き足しました"]},
  {v:"1.42.6",d:"2026-12-16",c:["一覧の絞り込みから「ひとり向け」をはずしました"]},
  {v:"1.42.5",d:"2026-12-16",c:["一覧の「ひとり向け」「ふたり向け」で、その人数向けのグッズだけにしぼられるように"]},
  {v:"1.42.4",d:"2026-12-16",c:["アレクサ＋Fire TV Stick＋プロジェクターの紹介文を、人数に関係なく読める文に"]},
@@ -660,10 +662,10 @@ const ZODIAC=[
  ["capricorn","♑ やぎ座","earth"],["aquarius","♒ みずがめ座","air"],["pisces","♓ うお座","water"]
 ];
 const ELEMENT={
- fire:{name:"火",msg:"行動力のある<b>火の星座</b>。思い立ったらすぐ動けるように、手間を減らす道具や外に出かけたくなるアイテムが相性◎。"},
+ fire:{name:"火",msg:"行動力のある<b>火の星座</b>。思い立ったらすぐ動けるように、手間を減らす道具や外に出かけたくなるグッズが相性◎。"},
  earth:{name:"地",msg:"堅実な<b>地の星座</b>。長く使える実用品や、暮らしを整える収納・家事道具で毎日が安定します。"},
- air:{name:"風",msg:"軽やかな<b>風の星座</b>。人とつながる道具や、気分を切り替えられるスマートなアイテムがぴったり。"},
- water:{name:"水",msg:"感受性ゆたかな<b>水の星座</b>。おうち時間を心地よくする照明や香り、癒やしのアイテムで満たされます。"}
+ air:{name:"風",msg:"軽やかな<b>風の星座</b>。人とつながる道具や、気分を切り替えられるスマートなグッズがぴったり。"},
+ water:{name:"水",msg:"感受性ゆたかな<b>水の星座</b>。おうち時間を心地よくする照明や香り、癒やしのグッズで満たされます。"}
 };
 const PERSONA={lazy:"めんどくさがり",clean:"きれい好き",cook:"料理好き",indoor:"インドア派",active:"アクティブ派",thrift:"節約家",picky:"こだわり派",relax:"癒やし重視"};
 
@@ -753,8 +755,8 @@ const store={
 };
 let hadSavedData=false;try{hadSavedData=!!(localStorage.getItem("ssg_list")||localStorage.getItem("ssg_q2"))}catch(e){}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-// ===== おすすめの説明文：アイテムが入れ替わった版だけ、文を変える =====
-// アイテム（名前と引退）の並びを覚えておき、前に開いたときと変わっていたら、その版のあいだは「自動更新」の文を出す
+// ===== おすすめの説明文：グッズが入れ替わった版だけ、文を変える =====
+// グッズ（名前と引退）の並びを覚えておき、前に開いたときと変わっていたら、その版のあいだは「自動更新」の文を出す
 (function(){
   const sig=ITEMS.map(i=>i.n+(i.ret?"~"+i.ret:"")).join("|");
   let h=0;for(let i=0;i<sig.length;i++)h=(h*31+sig.charCodeAt(i))|0;
@@ -794,7 +796,7 @@ if(!Array.isArray(state.focus))state.focus=[];
 const CATS={eco:"エコ",cheap:"安価"};
 const WHEN={now:"🚨 入居日から",later:"✨ 余裕があれば"};
 const WHEN_ICON={now:"🚨",later:"✨"};
-const WHEN_TXT={now:"入居日から",later:"余裕があれば"};   // アイテムのカードのタグ用（絵文字なし。アイテムの絵を目立たせるため）
+const WHEN_TXT={now:"入居日から",later:"余裕があれば"};   // グッズのカードのタグ用（絵文字なし。グッズの絵を目立たせるため）
 const save=()=>store.set("ssg_list",mine);
 // 保存できなかったとき（容量いっぱい・プライベートブラウズなど）は画面に出して、バックアップを勧める
 var saveWarned=false;
@@ -826,7 +828,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   if(b.dataset.tab!=="all")setBackMine(null);   // 一覧から離れたら「マイリストに戻る」は消す
   window.scrollTo(0,0);
 });
-// マイリストの名前から一覧に飛んだとき、そのアイテムの場所へすぐ戻れるようにする
+// マイリストの名前から一覧に飛んだとき、そのグッズの場所へすぐ戻れるようにする
 let backMineId=null;const backMine=document.getElementById("backMine");
 function setBackMine(id){backMineId=id;backMine.classList.toggle("on",!!id)}
 backMine.onclick=()=>{
@@ -911,7 +913,7 @@ function horoHtml(){
     const a=zs[0][2],b=zs[1][2];
     const msg=a===b?"同じエレメント同士。好みが似ているので、ふたりで選んだものは長く愛用できそう。":
       GOOD_PAIR[a].includes(b)?"お互いを高め合う組み合わせ。それぞれの得意を活かして家事を分担すると◎。":
-      "違うタイプ同士。自分にない視点のアイテムを取り入れると、暮らしがぐっと広がります。";
+      "違うタイプ同士。自分にない視点のグッズを取り入れると、暮らしがぐっと広がります。";
     h+=`<br><br><b>ふたりの相性</b>（${ELEMENT[a].name}×${ELEMENT[b].name}）<br>${msg}`;
   }
   return `<div class="card horo">${h}</div>`;
@@ -997,7 +999,7 @@ const FIRST=12,STEP=10;
 let allList=[],shown=0;
 function showMore(){
   const more=document.getElementById("more"),btn=document.getElementById("moreBtn");
-  if(shown===FIRST&&!more.children.length)more.insertAdjacentHTML("beforeend",`<p class="cnt" style="margin-top:16px">そのほかのアイテム</p>`);
+  if(shown===FIRST&&!more.children.length)more.insertAdjacentHTML("beforeend",`<p class="cnt" style="margin-top:16px">そのほかのグッズ</p>`);
   const next=allList.slice(shown,shown+STEP);shown+=next.length;
   more.insertAdjacentHTML("beforeend",next.map(itemHtml).join(""));
   const rest=allList.length-shown;
@@ -1015,12 +1017,12 @@ document.getElementById("go").onclick=()=>{
   r.scrollIntoView({behavior:"smooth"});
   const mb=document.getElementById("moreBtn");if(mb)mb.onclick=showMore;
 };
-// ===== アイテム一覧 =====
+// ===== グッズ一覧 =====
 let allF="",whenF="";
 function renderAll(){
   const q=document.getElementById("q").value.trim().toLowerCase();
   const list=ITEMS.filter(it=>{
-    // 引退したアイテムは「🌙 引退したもの」を選んだときだけ出す
+    // 引退したグッズは「🌙 引退したもの」を選んだときだけ出す
     if(allF==="ret")return !!it.ret&&(!q||[it.n,it.d,it.dm||""].join(" ").toLowerCase().includes(q));
     if(it.ret)return false;
     if(allF==="eco"||allF==="cheap"){if(!(it.c||[]).includes(allF))return false}
@@ -1037,7 +1039,7 @@ function renderAll(){
   document.getElementById("allItems").innerHTML=list.length?list.map(itemHtml).join(""):`<div class="empty">見つかりませんでした</div>`;
 }
 document.getElementById("q").addEventListener("input",renderAll);
-// マイリストの名前を押したとき：一覧の絞り込みを外して、そのアイテムまで動かし、少し光らせる
+// マイリストの名前を押したとき：一覧の絞り込みを外して、そのグッズまで動かし、少し光らせる
 function showInAll(name){
   const it=ITEMS.find(x=>x.n===name);if(!it)return;
   allF=it.ret?"ret":"";whenF="";document.getElementById("q").value="";
@@ -1075,12 +1077,12 @@ document.getElementById("filter").addEventListener("click",e=>{
   const c=e.target.closest(".chip");if(!c)return;filter=c.dataset.f;
   document.querySelectorAll("#filter .chip").forEach(x=>x.classList.toggle("on",x===c));renderMine();
 });
-// マイリストのアイコン：おすすめにあるアイテムはその絵、自分や友だちが足したものは ✏️
+// マイリストのアイコン：おすすめにあるグッズはその絵、自分や友だちが足したものは ✏️
 const mineIcon=n=>{const it=ITEMS.find(x=>x.n===n);return it?icon(it.i):"✏️"};
 function renderMine(){
   const list=mine.filter(m=>filter==="all"||(filter==="good"&&m.good)||(filter==="bad"&&(m.bad||m.fbad))||(filter==="friend"&&m.from));
   const goods=mine.filter(m=>m.good).length,bads=mine.filter(m=>m.bad).length;
-  document.getElementById("cnt").textContent=mine.length?`${mine.length}アイテム（⭐️ あって良かった ${goods}・❌ 失敗 ${bads}）`:"";
+  document.getElementById("cnt").textContent=mine.length?`${mine.length}件（⭐️ あって良かった ${goods}・❌ 失敗 ${bads}）`:"";
   const el=document.getElementById("mine");
   // 次の一歩：⭐️/❌があれば共有へ、空なら探す側へ
   const nx=document.getElementById("mineNext");
@@ -1088,7 +1090,7 @@ function renderMine(){
   else if(goods)nx.innerHTML=`<button class="btn next" data-go="share" data-mode="good">マイリストを友だちに送る ›</button>`;
   else if(bads)nx.innerHTML=`<button class="btn next" data-go="share" data-mode="bad">マイリストを友だちに送る ›</button>`;
   else nx.innerHTML=`<p class="hint" style="text-align:center">使ってみたら ⭐️ か ❌ をつけよう。友だちに送れるようになります。</p>`;
-  if(!list.length){el.innerHTML=`<div class="empty">${mine.length?"この条件のアイテムはありません":"まだアイテムがありません。<br>おすすめから追加するか、上で自分で追加してね。<br>使ってみて良かったら「⭐️ あって良かった」、イマイチなら「❌ 失敗だった」を選ぼう。"}</div>`;return}
+  if(!list.length){el.innerHTML=`<div class="empty">${mine.length?"この条件のグッズはありません":"まだグッズがありません。<br>おすすめから追加するか、上で自分で追加してね。<br>使ってみて良かったら「⭐️ あって良かった」、イマイチなら「❌ 失敗だった」を選ぼう。"}</div>`;return}
   el.innerHTML=list.map(m=>`<div class="card mine" data-id="${m.id}">
     <div class="top">
     <div class="mic">${mineIcon(m.name)}</div>
@@ -1143,7 +1145,7 @@ function renderExport(){
   const flat=t=>t.replace(/\n/g," ");
   let md=`# ${nm?nm+"の":""}${expMode==="good"?"あって良かった":expMode==="bad"?"失敗した":""}新生活グッズ\n\n`;
   const line=(m,withW)=>`- ${m.good?"★ ":""}${m.bad?"❌ ":""}${withW&&m.w?WHEN_ICON[m.w]+" ":""}${flat(m.name)}${expOpt.memo&&m.memo?" : "+flat(m.memo):""}${expOpt.ep&&m.bad&&m.ep?"\n  - 失敗："+flat(m.ep):""}${withUrl&&itemUrl(m.name)?"\n  - 🔗 "+itemUrl(m.name):""}`;
-  if(!list.length)md+=`（まだ${expMode==="bad"?"❌ 失敗":"⭐️ あって良かった"}のアイテムがありません）`;
+  if(!list.length)md+=`（まだ${expMode==="bad"?"❌ 失敗":"⭐️ あって良かった"}のグッズがありません）`;
   else{
     // 買う時期ごとに見出しを付けて並べる（見出しは記号なしの文字だけ。取り込むときは文字で時期を見分ける）
     const groups=[["now",WHEN_TXT.now],["later",WHEN_TXT.later],["","時期未定"]];
@@ -1180,7 +1182,7 @@ async function zip(bytes,mode){
   const cs=mode==="c"?new CompressionStream("deflate-raw"):new DecompressionStream("deflate-raw");
   return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(cs)).arrayBuffer());
 }
-function exportList(){   // 今の「送るもの」「時期」の選び方で並べたアイテム
+function exportList(){   // 今の「送るもの」「時期」の選び方で並べたグッズ
   return mine.filter(m=>(expMode==="all"||(expMode==="good"&&m.good)||(expMode==="bad"&&m.bad))&&(!expWhen||m.w===expWhen));
 }
 async function makePackLink(){
@@ -1193,8 +1195,8 @@ async function makePackLink(){
 }
 document.getElementById("linkBtn").onclick=async()=>{
   const r=await makePackLink();
-  if(!r){toast("送るアイテムがありません（送るもの・時期の選び方を確かめてね）");return}
-  if(r.url.length>8000){toast("アイテムが多くてリンクが長すぎます。「テキストで送る」を使ってね");return}
+  if(!r){toast("送るグッズがありません（送るもの・時期の選び方を確かめてね）");return}
+  if(r.url.length>8000){toast("グッズが多くてリンクが長すぎます。「テキストで送る」を使ってね");return}
   const nm=myName.value.trim();
   const text=`${nm?nm+"の":""}新生活グッズのリスト（${r.count}件）です。リンクを開くと、新生活グッズリストのマイリストに追加できます。\n${r.url}\n\n※ホーム画面のアプリで使っている人は、このメッセージ全体をコピーして、アプリの「共有」→「取り込む」に貼り付けてください。`;
   sendText(text,"新生活グッズのリスト",null);
@@ -1212,7 +1214,7 @@ async function openPack(code){
   if(!pk||typeof pk!=="object"||pk.v!==1||!Array.isArray(pk.i)){toast("このアプリのリストではないようです");return false}
   // 決まった形の値だけを取り出す（アプリ定型10）
   const items=pk.i.slice(0,LIM.items).filter(Array.isArray).map(a=>({name:str(a[0],LIM.name).trim(),memo:str(a[1],LIM.memo),good:(+a[2]&1)===1,bad:(+a[2]&2)===2,w:+a[3]===1?"now":+a[3]===2?"later":"",ep:str(a[4],LIM.memo)})).filter(it=>it.name);
-  if(!items.length){toast("リストにアイテムが入っていませんでした");return false}
+  if(!items.length){toast("リストにグッズが入っていませんでした");return false}
   if(mine.length+items.length>LIM.items){toast(`マイリストは${LIM.items}件までです`);return false}
   const from=str(pk.f,LIM.from).trim();
   const g=items.filter(i=>i.good).length,bd=items.filter(i=>i.bad).length,dup=items.filter(i=>mine.some(m=>m.name===i.name)).length;
@@ -1283,11 +1285,11 @@ document.getElementById("impBtn").onclick=()=>{
   const pm=/#pack=([A-Za-z0-9_\-]+)/.exec(ta.value);
   if(pm){openPack(pm[1]).then(ok=>{if(ok)ta.value=""});return}
   const r=parseMd(ta.value),from=str(r.from,LIM.from);
-  if(!r.items.length){toast("アイテムが見つかりませんでした");return}
+  if(!r.items.length){toast("グッズが見つかりませんでした");return}
   if(mine.length+r.items.length>LIM.items){toast(`マイリストは${LIM.items}件までです`);return}
   mergeItems(r.items,from);ta.value="";
 };
-// 友だちのアイテムをマイリストに足す（今のデータは消さない）
+// 友だちのグッズをマイリストに足す（今のデータは消さない）
 function mergeItems(raw,from){
   const items=raw.map(it=>({...it,name:str(it.name,LIM.name),memo:str(it.memo,LIM.memo),ep:str(it.ep,LIM.memo)})).filter(it=>it.name);
   saveUndo("取り込み前に戻す");
@@ -1377,7 +1379,7 @@ function authorListText(){
   return out+(rest?`\n…ほか${rest}件（長いので省略）`:"");
 }
 document.getElementById("authorBtn").onclick=()=>{
-  if(!mine.length){toast("マイリストにアイテムがありません");return}
+  if(!mine.length){toast("マイリストにグッズがありません");return}
   const url=feedbackUrl()+"&list="+encodeURIComponent(authorListText());
   const w=window.open(url,"_blank","noopener");if(!w)location.href=url;
 };
