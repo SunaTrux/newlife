@@ -351,7 +351,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
   <div class="card" style="padding:10px">
     <div class="search"><span class="search-ic" aria-hidden="true">🔍</span><input type="search" id="q" placeholder="アイテムを検索（例：レンジ、防災、エコ）" aria-label="アイテムを検索"></div>
     <div class="chips" id="allFilter" style="margin-top:8px">
-      <button class="chip on" data-v="">すべて</button><button class="chip" data-v="eco">エコ</button><button class="chip" data-v="cheap">安価</button><button class="chip" data-v="1">ひとり向け</button><button class="chip" data-v="2">ふたり向け</button><button class="chip" data-v="on">家電</button><button class="chip" data-v="off">電気なし</button><button class="chip" data-v="sp">指定</button><button class="chip" data-v="ret">引退したもの</button>
+      <button class="chip on" data-v="">すべて</button><button class="chip" data-v="eco">エコ</button><button class="chip" data-v="cheap">安価</button><button class="chip" data-v="2">ふたり向け</button><button class="chip" data-v="on">家電</button><button class="chip" data-v="off">電気なし</button><button class="chip" data-v="sp">指定</button><button class="chip" data-v="ret">引退したもの</button>
     </div>
     <div class="chips" id="whenFilter" style="margin-top:6px">
       <button class="chip on" data-v="">いつでも</button><button class="chip" data-v="now">入居日から</button><button class="chip" data-v="later">余裕があれば</button>
@@ -545,11 +545,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.42.5';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.42.6';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-16';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.42.6",d:"2026-12-16",c:["一覧の絞り込みから「ひとり向け」をはずしました"]},
  {v:"1.42.5",d:"2026-12-16",c:["一覧の「ひとり向け」「ふたり向け」で、その人数向けのグッズだけにしぼられるように"]},
  {v:"1.42.4",d:"2026-12-16",c:["アレクサ＋Fire TV Stick＋プロジェクターの紹介文を、人数に関係なく読める文に"]},
  {v:"1.42.3",d:"2026-12-16",c:["プロジェクターの紹介文を、人数に関係なく読める文に"]},
