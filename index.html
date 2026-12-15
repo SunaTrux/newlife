@@ -545,11 +545,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.42.3';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.42.4';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-16';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.42.4",d:"2026-12-16",c:["アレクサ＋Fire TV Stick＋プロジェクターの紹介文を、人数に関係なく読める文に"]},
  {v:"1.42.3",d:"2026-12-16",c:["プロジェクターの紹介文を、人数に関係なく読める文に"]},
  {v:"1.42.2",d:"2026-12-16",c:["よくある質問に「グッズの選定基準は？」を追加"]},
  {v:"1.42.1",d:"2026-12-16",c:["ヘルプに「何をするアプリ？」「こんな時は？」を追加"]},
@@ -713,7 +714,7 @@ const ITEMS=[
  {n:"レンチン目玉焼きクッカー",dm:"黄身に穴を開けておかないと破裂する場合がある。焼き目はつかない。",w:"later",i:"svg:eggcooker",d:"卵を割ってレンジで1分。フライパンを洗わずに朝ごはん。",p:[1,2],t:["lazy","cook"],e:["fire","air"],a:[20,30,40,50,60],c:["cheap"]},
  {n:"耐熱ガラス容器",dm:"重い。落とすと割れる。",w:"later",i:"svg:glassbox",d:"作り置き→レンジ→そのまま食卓へ。においや色移りしにくい。",p:[1,2],t:["cook","clean","thrift"],e:["earth","water"],a:[20,30,40,50,60],c:["eco"]},
  {n:"真空断熱タンブラー",dm:"塩分の多いものや、牛乳・ジュースの入れっぱなしは向かない。電子レンジにかけられない。",w:"later",i:"svg:tumbler",d:"保冷も保温も一年中使える。氷が溶けにくく、結露もしない。塩分の多いスープや、牛乳・ジュースの入れっぱなしは避けて。",p:[1,2],t:["picky","relax"],e:["water","air"],a:[20,30,40,50,60]},
- {n:"アレクサ＋Fire TV Stick＋プロジェクター",dm:"最初のつなぎ込み設定が少し手間。声がうまく伝わらないこともある。",sp:1,el:1,w:"later",i:"svg:alexa",d:"アレクサ→Fire TV Stick→プロジェクターとつなぐと、声だけで映画やYouTubeを再生・操作できる。リモコンを探さなくていい。",d2:"アレクサ→Fire TV Stick→プロジェクターとつなぐと、声だけで再生・操作できる。ソファに並んだまま「アレクサ、映画つけて」。",p:[1,2],t:["lazy","indoor","picky"],e:["air","water"],a:[20,30,40,50,60]},
+ {n:"アレクサ＋Fire TV Stick＋プロジェクター",dm:"最初のつなぎ込み設定が少し手間。声がうまく伝わらないこともある。",sp:1,el:1,w:"later",i:"svg:alexa",d:"アレクサ→Fire TV Stick→プロジェクターとつなぐと、声だけで映画やYouTubeを再生・操作できる。リモコンを探さなくていい。",p:[1,2],t:["lazy","indoor","picky"],e:["air","water"],a:[20,30,40,50,60]},
  {n:"防音マット（静床ライト）",dm:"敷く面積が広いと費用がかかる。段差ができて、つまずくことも。",sp:1,w:"later",i:"svg:soundmat",d:"足音や椅子の音を軽減して、下の階への気づかいに。静床ライトなら敷くだけのタイルマットで、汚れた1枚だけ外して洗える。床のキズ防止にも。",p:[1,2],t:["picky","indoor","active","clean"],e:["earth","water"],a:[20,30,40,50,60],l:{t:"ピアリビング 静床ライト",u:"https://www.pialiving.com/c/soundproofing_mat/soundproof_carpets/tile_carpet/shizuyuka_light"}},
  {n:"今時の電源タップ Anker Nano Charging Station",dm:"普通の電源タップより高価。たくさん同時に充電すると、1台あたりの出力が下がる。",sp:1,el:1,w:"later",i:"svg:ankertap",d:"USB-CとUSB-A、コンセントを1台に。コンパクトで旅行時にも便利な電源タップ。",p:[1,2],t:["picky","active"],e:["air","fire"],a:[20,30,40,50],l:{t:"Anker 公式ページ（6-in-1, 67W）",u:"https://www.ankerjapan.com/products/a9129"}},
  {n:"ラベルレスペットボトル飲料水",dm:"箱買いだと置き場所が必要。ローリングストックは、飲んだら買い足すのを忘れないように。",w:"now",i:"svg:labelless",d:"箱買いして防災のローリングストックに。ラベルをはがす手間がなくゴミも減ってエコ。",p:[1,2],t:["lazy","clean","thrift"],e:["water","earth"],a:[20,30,40,50,60],c:["eco"]},
