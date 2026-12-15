@@ -333,7 +333,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
 
 <!-- おすすめ -->
 <section id="find" class="on">
-  <p class="tab-hint" id="findHint">新生活におすすめのグッズリスト。属性を選べば最適なおすすめを出力するよ。</p>
+  <p class="tab-hint" id="findHint">属性を選んで「おすすめを見る」を押してね。最適化されたリストが見られるよ。</p>
   <div class="card">
     <div class="lbl">人数</div>
     <div class="chips seg" id="peopleChips">
@@ -347,7 +347,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
 
 <!-- グッズ一覧 -->
 <section id="all">
-  <p class="tab-hint">グッズを絞り込んで探してみよう。気になるものはマイリストへ追加しよう。</p>
+  <p class="tab-hint">気になるグッズや共有したいグッズを見つけたら、「＋リスト」でマイリストへ追加しよう。</p>
   <div class="card" style="padding:10px">
     <div class="search"><span class="search-ic" aria-hidden="true">🔍</span><input type="search" id="q" placeholder="グッズを検索（例：レンジ、防災、エコ）" aria-label="グッズを検索"></div>
     <div class="chips" id="allFilter" style="margin-top:8px">
@@ -546,11 +546,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.42.11';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.42.12';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-16';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.42.12",d:"2026-12-16",c:["おすすめタブと一覧タブの説明文を変更"]},
  {v:"1.42.11",d:"2026-12-16",c:["マイリストタブの説明文を変更"]},
  {v:"1.42.10",d:"2026-12-16",c:["シェアレンタル自転車を「家電」の絞り込みから外しました（サービスのため）"]},
  {v:"1.42.9",d:"2026-12-16",c:["TimeTree・共有家計簿アプリは「家電」「電気なし」の絞り込みに出ないように（アプリのため）。ホットサンドメーカーは直火タイプとして「電気なし」に"]},
