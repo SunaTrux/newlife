@@ -536,7 +536,7 @@ code{background:#f4efe7;padding:1px 5px;border-radius:5px;font-size:12px}
       <span class="oa-bd"><b>わが家の防災リスト ↗</b><span>新居に引っ越したら、防災の備えもいっしょに。いつも持ち歩くもの・すぐ持ち出すもの・家に備蓄するものに分けて、家のどこに置いたかまでチェックできます。この新生活グッズリストと同じく、データはスマホの中だけに保存されます。</span></span>
     </a>
   </div>
-  <p class="hint" style="text-align:center;margin:4px 0 14px">入力したデータはこの端末の中だけに保存され、サーバーには送られません。</p>
+  <p class="hint" style="text-align:center;margin:4px 0 14px">入力したデータはこの端末の中だけに保存され、サーバーには送られません。端末の各ブラウザやホーム画面のアプリごとに保存されます。別のブラウザや機種変更時はバックアップ機能をご利用ください。</p>
   <div class="app-version">バージョン <span id="setVer"></span></div>
   <button class="btn sub" id="setClose">閉じる</button>
   </div>
@@ -560,11 +560,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.43.1';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.43.2';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-26';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.43.2",d:"2026-12-26",c:["設定・ヘルプの一番下の説明に、ブラウザやホーム画面のアプリごとに保存されることと、バックアップの案内を追加"]},
  {v:"1.43.1",d:"2026-12-26",c:["「ほかのアプリ紹介」を「作者へレビューを送る」の下に移動し、わが家の防災リストのアイコン（青い盾）に"]},
  {v:"1.43.0",d:"2026-12-26",c:["ヘルプに「ほかのアプリ」を追加（わが家の防災リストの紹介）"]},
  {v:"1.42.12",d:"2026-12-16",c:["おすすめタブと一覧タブの説明文を変更"]},
