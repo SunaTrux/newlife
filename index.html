@@ -174,7 +174,10 @@ textarea{min-height:140px;font-family:ui-monospace,Menlo,monospace;font-size:16p
 .install-guide-note{margin:0 0 6px;color:var(--sub);font-size:12px;line-height:1.6}
 .install-guide-note.warn{color:#b0702a}
 .ok-msg{margin:0;color:#4e8a5c;font-size:13px;font-weight:700}
-.newver-bar{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#3a3330;color:#fff;border-radius:12px;padding:8px 8px 8px 14px;margin:10px 12px 0;font-size:13px;font-weight:700}
+.newver-bar{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#3a3330;color:#fff;border-radius:12px;padding:8px 8px 8px 14px;margin:max(16px,calc(env(safe-area-inset-top) + 14px)) 12px 0;font-size:13px;font-weight:700}
+/* お知らせが上にあるときは、見出しの上の余白を詰める（時計の下はお知らせ側で空けている） */
+#newverBar:not(:empty)~header,#saveWarn:not(:empty)~header{padding-top:14px}
+#saveWarn:not(:empty)+#newverBar .newver-bar{margin-top:10px}
 .newver-bar .btn{width:auto;margin:0;padding:8px 14px;font-size:13px}
 .update-notice{position:relative;background:var(--card);border:1.5px solid var(--leaf);border-radius:12px;padding:12px 40px 12px 14px;margin:4px 12px 10px;font-size:13px;max-width:616px}
 .update-notice .t{font-weight:700;color:#4e8a5c;margin-bottom:4px}
@@ -288,7 +291,7 @@ html[data-theme=dark] input::placeholder,html[data-theme=dark] textarea::placeho
 html[data-theme=dark] .card.danger{border-color:#6b3a30}
 .btn.danger-btn{background:var(--card);color:#c0473a;border:1.5px solid #e9a99a;margin-top:6px}
 html[data-theme=dark] .btn.danger-btn{color:#ffab9b;border-color:#8a4a3e}
-.save-warn{background:#fff1e8;border:1.5px solid #f0b48f;color:#8a4a20;border-radius:12px;padding:10px 12px;margin:10px 12px 0;font-size:13px;line-height:1.6}
+.save-warn{background:#fff1e8;border:1.5px solid #f0b48f;color:#8a4a20;border-radius:12px;padding:10px 12px;margin:max(16px,calc(env(safe-area-inset-top) + 14px)) 12px 0;font-size:13px;line-height:1.6}
 html[data-theme=dark] .save-warn{background:#3a2a20;border-color:#8a5a3a;color:#f3c9a6}
 .qa{border-top:1px solid var(--line);padding:8px 0}
 .qa:first-of-type{border-top:none}
@@ -562,11 +565,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // ===== バージョン =====
 const SHARE_URL="https://sunatrux.github.io/newlife/";
-const APP_VERSION = '1.43.4';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.43.5';        // メジャー.マイナー.パッチ。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-26';
 const VERSION=APP_VERSION;
 const CHANGELOG_URL="https://github.com/sunatrux/newlife/blob/main/CHANGELOG.md";
 const HISTORY=[
+ {v:"1.43.5",d:"2026-12-26",c:["「新しいバージョンがあります」のお知らせを、ホーム画面のアプリで上の時計と重なってぼやけないよう、少し下に"]},
  {v:"1.43.4",d:"2026-12-26",c:["設定・ヘルプの見出しの上に、小さくアプリ名を表示。ホーム画面のアプリで、上の時計と近すぎないよう余白を調整"]},
  {v:"1.43.3",d:"2026-12-26",c:["ヘルプの見出しを「作者へフィードバック」「作者の他のアプリ」に変更"]},
  {v:"1.43.2",d:"2026-12-26",c:["設定・ヘルプの一番下の説明に、ブラウザやホーム画面のアプリごとに保存されることと、バックアップの案内を追加"]},
